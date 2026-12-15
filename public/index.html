@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Camera Remote</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 40px; background: #f0f0f0; }
+  input { padding: 10px; font-size: 18px; width: 200px; }
+  button { padding: 12px 24px; font-size: 16px; margin: 8px; cursor: pointer; border: none; border-radius: 6px; }
+  .btn-photo { background: #2196F3; color: white; }
+  .btn-video { background: #4CAF50; color: white; }
+  .btn-stop { background: #f44336; color: white; }
+  .btn-audio { background: #FF9800; color: white; }
+  #status { margin: 20px; font-size: 16px; color: #333; }
+</style>
+</head>
+<body>
+  <h1>📱 Camera Remote Control</h1>
+  <div>
+    <input id="room" placeholder="Room Code (1234)" maxlength="6">
+    <button onclick="connect()">Connect</button>
+  </div>
+  <p id="status">Not connected</p>
+  <div id="controls" style="display:none">
+    <button class="btn-photo" onclick="send('photo')">📸 Photo</button><br>
+    <button class="btn-video" onclick="send('video_start')">🎥 Video Start</button>
+    <button class="btn-stop" onclick="send('video_stop')">⏹ Video Stop</button><br>
+    <button class="btn-audio" onclick="send('audio_start')">🎤 Audio Start</button>
+    <button class="btn-stop" onclick="send('audio_stop')">⏹ Audio Stop</button>
+  </div>
+
+<script>
+let ws;
+function connect() {
+  const room = document.getElementById('room').value.trim();
+  if (!room) return alert('Room code দিন');
+  ws = new WebSocket(`wss://${location.host}?role=pc&room=${room}`);
+  ws.onopen = () => {
+    document.getElementById('status').textContent = `Connected to room ${room}`;
+    document.getElementById('controls').style.display = 'block';
+  };
+  ws.onerror = () => {
+    document.getElementById('status').textContent = 'Connection error';
+  };
+}
+function send(cmd) { if (ws) ws.send(cmd); }
+</script>
+</body>
+</html>
