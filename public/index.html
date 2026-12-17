@@ -11,9 +11,12 @@
   .btn-video { background: #4CAF50; color: white; }
   .btn-stop { background: #f44336; color: white; }
   .btn-audio { background: #FF9800; color: white; }
+  .btn-cam { background: #9C27B0; color: white; }
+  .btn-cam-active { background: #FFC107; color: black; font-weight: bold; }
   #status { margin: 20px; font-size: 16px; color: #333; }
   #files { margin-top: 30px; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; }
   .file-item { background: white; padding: 10px; margin: 5px; border-radius: 6px; display: flex; justify-content: space-between; }
+  .section { background: white; padding: 15px; border-radius: 8px; margin: 10px auto; max-width: 500px; }
 </style>
 </head>
 <body>
@@ -23,12 +26,32 @@
     <button onclick="connect()">Connect</button>
   </div>
   <p id="status">Not connected</p>
+
   <div id="controls" style="display:none">
-    <button class="btn-photo" onclick="send('photo')">Photo (Front)</button><br>
-    <button class="btn-video" onclick="send('video_start')">Video Start (Back)</button>
-    <button class="btn-stop" onclick="send('video_stop')">Video Stop</button><br>
-    <button class="btn-audio" onclick="send('audio_start')">Audio Start</button>
-    <button class="btn-stop" onclick="send('audio_stop')">Audio Stop</button>
+
+    <div class="section">
+      <h3>📸 Photo Camera</h3>
+      <button id="photoFront" class="btn-cam" onclick="setPhotoCam('front')">Front</button>
+      <button id="photoBack" class="btn-cam" onclick="setPhotoCam('back')">Back</button>
+      <br>
+      <button class="btn-photo" onclick="send('photo')">📸 Take Photo</button>
+    </div>
+
+    <div class="section">
+      <h3>🎥 Video Camera</h3>
+      <button id="videoFront" class="btn-cam" onclick="setVideoCam('front')">Front</button>
+      <button id="videoBack" class="btn-cam" onclick="setVideoCam('back')">Back</button>
+      <br>
+      <button class="btn-video" onclick="send('video_start')">🎥 Video Start</button>
+      <button class="btn-stop" onclick="send('video_stop')">⏹ Video Stop</button>
+    </div>
+
+    <div class="section">
+      <h3>🎤 Audio</h3>
+      <button class="btn-audio" onclick="send('audio_start')">🎤 Audio Start</button>
+      <button class="btn-stop" onclick="send('audio_stop')">⏹ Audio Stop</button>
+    </div>
+
   </div>
 
   <div id="files">
@@ -39,6 +62,9 @@
 
 <script>
 let ws;
+let photoCam = 'front';
+let videoCam = 'back';
+
 function connect() {
   const room = document.getElementById('room').value.trim();
   if (!room) return alert('Room code din');
@@ -46,12 +72,31 @@ function connect() {
   ws.onopen = function() {
     document.getElementById('status').textContent = 'Connected to room ' + room;
     document.getElementById('controls').style.display = 'block';
+    updateButtons();
   };
   ws.onerror = function() {
     document.getElementById('status').textContent = 'Connection error';
   };
 }
 function send(cmd) { if (ws) ws.send(cmd); }
+
+function setPhotoCam(cam) {
+  photoCam = cam;
+  send('photo_cam_' + cam);
+  updateButtons();
+}
+function setVideoCam(cam) {
+  videoCam = cam;
+  send('video_cam_' + cam);
+  updateButtons();
+}
+
+function updateButtons() {
+  document.getElementById('photoFront').className = photoCam === 'front' ? 'btn-cam btn-cam-active' : 'btn-cam';
+  document.getElementById('photoBack').className = photoCam === 'back' ? 'btn-cam btn-cam-active' : 'btn-cam';
+  document.getElementById('videoFront').className = videoCam === 'front' ? 'btn-cam btn-cam-active' : 'btn-cam';
+  document.getElementById('videoBack').className = videoCam === 'back' ? 'btn-cam btn-cam-active' : 'btn-cam';
+}
 
 function loadFiles() {
   fetch('/files').then(function(r) { return r.json(); }).then(function(files) {
