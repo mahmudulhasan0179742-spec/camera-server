@@ -12,38 +12,60 @@
   .btn-stop { background: #f44336; color: white; }
   .btn-audio { background: #FF9800; color: white; }
   #status { margin: 20px; font-size: 16px; color: #333; }
+  #files { margin-top: 30px; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .file-item { background: white; padding: 10px; margin: 5px; border-radius: 6px; display: flex; justify-content: space-between; }
 </style>
 </head>
 <body>
-  <h1>📱 Camera Remote Control</h1>
+  <h1>Camera Remote Control</h1>
   <div>
     <input id="room" placeholder="Room Code (1234)" maxlength="6">
     <button onclick="connect()">Connect</button>
   </div>
   <p id="status">Not connected</p>
   <div id="controls" style="display:none">
-    <button class="btn-photo" onclick="send('photo')">📸 Photo</button><br>
-    <button class="btn-video" onclick="send('video_start')">🎥 Video Start</button>
-    <button class="btn-stop" onclick="send('video_stop')">⏹ Video Stop</button><br>
-    <button class="btn-audio" onclick="send('audio_start')">🎤 Audio Start</button>
-    <button class="btn-stop" onclick="send('audio_stop')">⏹ Audio Stop</button>
+    <button class="btn-photo" onclick="send('photo')">Photo</button><br>
+    <button class="btn-video" onclick="send('video_start')">Video Start</button>
+    <button class="btn-stop" onclick="send('video_stop')">Video Stop</button><br>
+    <button class="btn-audio" onclick="send('audio_start')">Audio Start</button>
+    <button class="btn-stop" onclick="send('audio_stop')">Audio Stop</button>
+  </div>
+
+  <div id="files">
+    <h3>Saved Files:</h3>
+    <button onclick="loadFiles()">Refresh Files</button>
+    <div id="fileList"></div>
   </div>
 
 <script>
 let ws;
 function connect() {
   const room = document.getElementById('room').value.trim();
-  if (!room) return alert('Room code দিন');
-  ws = new WebSocket(`wss://${location.host}?role=pc&room=${room}`);
-  ws.onopen = () => {
-    document.getElementById('status').textContent = `Connected to room ${room}`;
+  if (!room) return alert('Room code din');
+  ws = new WebSocket('wss://' + location.host + '?role=pc&room=' + room);
+  ws.onopen = function() {
+    document.getElementById('status').textContent = 'Connected to room ' + room;
     document.getElementById('controls').style.display = 'block';
   };
-  ws.onerror = () => {
+  ws.onerror = function() {
     document.getElementById('status').textContent = 'Connection error';
   };
 }
 function send(cmd) { if (ws) ws.send(cmd); }
+
+function loadFiles() {
+  fetch('/files').then(function(r) { return r.json(); }).then(function(files) {
+    var list = document.getElementById('fileList');
+    var html = '';
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      html += '<div class="file-item"><span>' + f.name + ' (' + (f.size/1024).toFixed(1) + ' KB)</span><a href="/download/' + f.name + '">Download</a></div>';
+    }
+    list.innerHTML = html;
+  });
+}
+loadFiles();
+setInterval(loadFiles, 10000);
 </script>
 </body>
 </html>
