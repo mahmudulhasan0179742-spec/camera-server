@@ -4,42 +4,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Camera Remote Control</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: 'Inter', sans-serif;
-    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
     min-height: 100vh;
     padding: 20px;
-    color: #fff;
+    color: #1a202c;
   }
   .container {
     max-width: 640px;
     margin: 0 auto;
   }
+
   .header {
     text-align: center;
     margin-bottom: 24px;
   }
   .header h1 {
-    font-size: 32px;
-    font-weight: 700;
-    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    font-size: 34px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin-bottom: 6px;
+    letter-spacing: -0.5px;
   }
   .header p {
     font-size: 14px;
-    opacity: 0.7;
+    color: #64748b;
+    font-weight: 500;
   }
 
   .connect-card {
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.15);
+    background: #ffffff;
     border-radius: 20px;
     padding: 20px;
     display: flex;
@@ -48,25 +49,28 @@
     justify-content: center;
     flex-wrap: wrap;
     margin-bottom: 20px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.08), 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid rgba(37, 99, 235, 0.1);
   }
   input {
     padding: 14px 18px;
     font-size: 18px;
-    border: 2px solid rgba(255,255,255,0.2);
+    border: 2px solid #e2e8f0;
     border-radius: 12px;
     width: 200px;
     text-align: center;
-    background: rgba(0,0,0,0.3);
-    color: #fff;
+    background: #f8fafc;
+    color: #1a202c;
     outline: none;
     transition: all 0.2s;
     font-family: inherit;
+    font-weight: 600;
   }
-  input::placeholder { color: rgba(255,255,255,0.4); }
+  input::placeholder { color: #94a3b8; font-weight: 400; }
   input:focus {
-    border-color: #00c6ff;
-    box-shadow: 0 0 0 3px rgba(0,198,255,0.3);
+    border-color: #2563eb;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
   }
 
   .btn {
@@ -82,38 +86,60 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
   .btn:active { transform: translateY(0); }
 
-  .btn-connect { background: linear-gradient(135deg, #00c6ff, #0072ff); }
-  .btn-photo { background: linear-gradient(135deg, #2196F3, #1976D2); }
-  .btn-video { background: linear-gradient(135deg, #4CAF50, #388E3C); }
-  .btn-stop { background: linear-gradient(135deg, #f44336, #c62828); }
-  .btn-audio { background: linear-gradient(135deg, #FF9800, #F57C00); }
-  .btn-cam { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-  .btn-cam-active { background: linear-gradient(135deg, #FFC107, #FFA000); color: #000; font-weight: 700; border-color: transparent; }
+  .btn-connect { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+  .btn-photo { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .btn-video { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-stop { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-audio { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .btn-cam {
+    background: #f1f5f9;
+    color: #475569;
+    border: 2px solid #e2e8f0;
+    box-shadow: none;
+  }
+  .btn-cam:hover { background: #e2e8f0; }
+  .btn-cam-active {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  }
 
   #status {
     text-align: center;
     font-size: 15px;
+    font-weight: 500;
     padding: 12px;
     border-radius: 12px;
     margin-bottom: 20px;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: #fff;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
   }
-  .status-connected { background: rgba(76, 175, 80, 0.25); border-color: rgba(76, 175, 80, 0.5); }
-  .status-error { background: rgba(244, 67, 54, 0.25); border-color: rgba(244, 67, 54, 0.5); }
+  .status-connected {
+    background: #ecfdf5;
+    color: #059669;
+    border-color: #a7f3d0;
+  }
+  .status-error {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+  }
 
   .panel {
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.15);
+    background: #ffffff;
     border-radius: 20px;
     padding: 20px;
     margin-bottom: 16px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.06), 0 1px 3px rgba(0,0,0,0.04);
+    border: 1px solid rgba(37, 99, 235, 0.08);
     animation: fadeIn 0.3s ease;
   }
   @keyframes fadeIn {
@@ -122,12 +148,12 @@
   }
   .panel h3 {
     font-size: 17px;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 14px;
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #00c6ff;
+    color: #1e293b;
   }
   .camera-select {
     display: flex;
@@ -145,12 +171,11 @@
   .btn-row .btn { flex: 1; justify-content: center; min-width: 120px; }
 
   .files-panel {
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.15);
+    background: #ffffff;
     border-radius: 20px;
     padding: 20px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.06), 0 1px 3px rgba(0,0,0,0.04);
+    border: 1px solid rgba(37, 99, 235, 0.08);
   }
   .files-header {
     display: flex;
@@ -160,25 +185,26 @@
   }
   .files-header h3 {
     font-size: 17px;
-    font-weight: 600;
-    color: #00c6ff;
+    font-weight: 700;
+    color: #1e293b;
   }
   .refresh-btn {
-    background: rgba(255,255,255,0.15);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.2);
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
     padding: 8px 16px;
     border-radius: 10px;
     cursor: pointer;
     font-size: 14px;
+    font-weight: 500;
     font-family: inherit;
     transition: all 0.2s;
   }
-  .refresh-btn:hover { background: rgba(255,255,255,0.25); }
+  .refresh-btn:hover { background: #e2e8f0; }
 
   .file-item {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     padding: 12px 16px;
     margin: 8px 0;
     border-radius: 12px;
@@ -189,29 +215,30 @@
     transition: all 0.2s;
   }
   .file-item:hover {
-    background: rgba(255,255,255,0.15);
+    background: #f1f5f9;
+    border-color: #cbd5e1;
     transform: translateX(4px);
   }
   .file-info { display: flex; align-items: center; gap: 10px; }
   .file-emoji { font-size: 20px; }
-  .file-name { font-weight: 500; }
-  .file-size { font-size: 12px; opacity: 0.6; margin-left: 4px; }
+  .file-name { font-weight: 600; color: #1e293b; }
+  .file-size { font-size: 12px; color: #94a3b8; margin-left: 4px; }
   .file-item a {
-    color: #FFC107;
+    color: #2563eb;
     text-decoration: none;
     font-weight: 600;
     padding: 6px 14px;
-    background: rgba(255,193,7,0.15);
+    background: #eff6ff;
     border-radius: 8px;
-    border: 1px solid rgba(255,193,7,0.3);
+    border: 1px solid #bfdbfe;
     transition: all 0.2s;
   }
   .file-item a:hover {
-    background: rgba(255,193,7,0.3);
+    background: #dbeafe;
   }
   .empty-msg {
     text-align: center;
-    opacity: 0.5;
+    color: #94a3b8;
     padding: 20px;
     font-size: 14px;
   }
@@ -219,7 +246,7 @@
   #controls { display: none; }
 
   @media (max-width: 480px) {
-    .header h1 { font-size: 26px; }
+    .header h1 { font-size: 28px; }
     input { width: 150px; font-size: 16px; }
     .btn { padding: 12px 20px; font-size: 14px; }
   }
