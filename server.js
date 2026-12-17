@@ -15,8 +15,8 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.raw({ type: 'application/octet-stream', limit: '50mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-const rooms = {};       // room -> phone ws
-const pcClients = {};   // room -> Set of pc ws
+const rooms = {};
+const pcClients = {};
 
 wss.on('connection', (ws, req) => {
     const url = new URL(req.url, 'http://localhost');
@@ -26,14 +26,11 @@ wss.on('connection', (ws, req) => {
     if (role === 'phone') {
         rooms[room] = ws;
         console.log(`Phone joined room ${room}`);
-
-        // সব PC-কে জানাও ফোন অনলাইন
         broadcastToPCs(room, 'PHONE_ONLINE');
 
         ws.on('message', (msg) => {
             const text = msg.toString();
             if (text === 'PING') {
-                // heartbeat
                 broadcastToPCs(room, 'PHONE_ONLINE');
             }
         });
@@ -48,7 +45,6 @@ wss.on('connection', (ws, req) => {
         pcClients[room].add(ws);
         console.log(`PC joined room ${room}`);
 
-        // ফোন এখন আছে কিনা জানাও
         if (rooms[room]) {
             ws.send('PHONE_ONLINE');
         } else {
@@ -57,7 +53,6 @@ wss.on('connection', (ws, req) => {
 
         ws.on('message', (msg) => {
             const text = msg.toString();
-            // PC থেকে কমান্ড ফোনে পাঠাও
             if (rooms[room]) {
                 rooms[room].send(text);
             }
@@ -77,7 +72,18 @@ function broadcastToPCs(room, message) {
     }
 }
 
-// ফাইল লিস্ট
+app.post('/upload/:filename', (req, res) => {
+    try {
+        const filename = req.params.filename;
+        const filePath = path.join(UPLOAD_DIR, filename);
+        fs.writeFileSync(filePath, req.body);
+        console.log(`File saved: ${filename} (${req.body.length} bytes)`);
+        res.json({ ok: true, file: filename });
+    } catch (e) {
+        res.status(500).json({ ok: false, error: e.message });
+    }
+});
+
 app.get('/files', (req, res) => {
     try {
         const files = fs.readdirSync(UPLOAD_DIR).map(f => {
@@ -90,19 +96,6 @@ app.get('/files', (req, res) => {
     }
 });
 
-// ফাইল আপলোড
-app.post('/upload/:filename', (req, res) => {
-    try {
-        const filename = req.params.filename;
-        const filePath = path.join(UPLOAD_DIR, filename);
-        fs.writeFileSync(filePath, req.body);
-        res.json({ ok: true, file: filename });
-    } catch (e) {
-        res.status(500).json({ ok: false, error: e.message });
-    }
-});
-
-// ফাইল ডাউনলোড
 app.get('/download/:filename', (req, res) => {
     const filePath = path.join(UPLOAD_DIR, req.params.filename);
     if (fs.existsSync(filePath)) {
@@ -114,12 +107,6 @@ app.get('/download/:filename', (req, res) => {
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
-
-// ফোন স্ট্যাটাস চেক
-app.get('/status/:room', (req, res) => {
-    const room = req.params.room;
-    res.json({ online: !!rooms[room] });
 });
 
 const PORT = process.env.PORT || 3000;
