@@ -15,8 +15,8 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.raw({ type: 'application/octet-stream', limit: '50mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-const rooms = {};
-const pcClients = {};
+const phones = {};     // room -> phone ws (একাধিক ফোন)
+const pcClients = {};  // room -> Set of pc ws
 
 wss.on('connection', (ws, req) => {
     const url = new URL(req.url, 'http://localhost');
@@ -24,50 +24,74 @@ wss.on('connection', (ws, req) => {
     const room = url.searchParams.get('room');
 
     if (role === 'phone') {
-        rooms[room] = ws;
+        phones[room] = ws;
         console.log(`Phone joined room ${room}`);
-        broadcastToPCs(room, 'PHONE_ONLINE');
-
+        broadcastToPCs('all', 'PHONES_UPDATE');
+        
         ws.on('message', (msg) => {
             const text = msg.toString();
             if (text === 'PING') {
-                broadcastToPCs(room, 'PHONE_ONLINE');
+                // heartbeat
             }
         });
 
         ws.on('close', () => {
-            delete rooms[room];
+            delete phones[room];
             console.log(`Phone left room ${room}`);
-            broadcastToPCs(room, 'PHONE_OFFLINE');
+            broadcastToPCs('all', 'PHONES_UPDATE');
         });
     } else if (role === 'pc') {
-        if (!pcClients[room]) pcClients[room] = new Set();
-        pcClients[room].add(ws);
-        console.log(`PC joined room ${room}`);
-
-        if (rooms[room]) {
-            ws.send('PHONE_ONLINE');
-        } else {
-            ws.send('PHONE_OFFLINE');
-        }
-
+        // PC-তে সব ফোনের তালিকা
+        pcClients['all'] = pcClients['all'] || new Set();
+        pcClients['all'].add(ws);
+        
+        // সব ফোনের তালিকা পাঠাও
+        sendPhoneList(ws);
+        
         ws.on('message', (msg) => {
             const text = msg.toString();
-            if (rooms[room]) {
-                rooms[room].send(text);
+            try {
+                const data = JSON.parse(text);
+                if (data.cmd && data.room) {
+                    // নির্দিষ্ট ফোনে কমান্ড পাঠাও
+                    if (phones[data.room]) {
+                        phones[data.room].send(data.cmd);
+                    }
+                } else if (data.cmd === 'REFRESH') {
+                    sendPhoneList(ws);
+                }
+            } catch (e) {
+                // পুরনো ফরম্যাট
+                if (phones['phone']) phones['phone'].send(text);
             }
         });
 
         ws.on('close', () => {
-            if (pcClients[room]) pcClients[room].delete(ws);
+            if (pcClients['all']) pcClients['all'].delete(ws);
         });
     }
 });
 
+function sendPhoneList(ws) {
+    const list = Object.keys(phones).map(room => ({
+        room: room,
+        online: true
+    }));
+    if (ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'phone_list', phones: list }));
+    }
+}
+
 function broadcastToPCs(room, message) {
-    if (pcClients[room]) {
-        pcClients[room].forEach(pc => {
-            if (pc.readyState === WebSocket.OPEN) pc.send(message);
+    if (pcClients['all']) {
+        pcClients['all'].forEach(pc => {
+            if (pc.readyState === WebSocket.OPEN) {
+                if (message === 'PHONES_UPDATE') {
+                    sendPhoneList(pc);
+                } else {
+                    pc.send(message);
+                }
+            }
         });
     }
 }
@@ -77,7 +101,6 @@ app.post('/upload/:filename', (req, res) => {
         const filename = req.params.filename;
         const filePath = path.join(UPLOAD_DIR, filename);
         fs.writeFileSync(filePath, req.body);
-        console.log(`File saved: ${filename} (${req.body.length} bytes)`);
         res.json({ ok: true, file: filename });
     } catch (e) {
         res.status(500).json({ ok: false, error: e.message });
