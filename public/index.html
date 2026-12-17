@@ -7,7 +7,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background: #f5f7fb;
@@ -15,68 +14,24 @@
     padding: 24px 16px;
     color: #1e293b;
   }
+  .container { max-width: 560px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 28px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+  .header p { font-size: 14px; color: #64748b; }
 
-  .container {
-    max-width: 560px;
-    margin: 0 auto;
-  }
-
-  .header {
+  #status {
     text-align: center;
-    margin-bottom: 28px;
-  }
-
-  .header h1 {
-    font-size: 26px;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 6px;
-  }
-
-  .header p {
     font-size: 14px;
-    color: #64748b;
-  }
-
-  .connect-card {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 18px;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 12px;
     margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(15,23,42,0.04);
+    background: #ffffff;
+    color: #64748b;
     border: 1px solid #e8edf5;
   }
-
-  input {
-    padding: 12px 16px;
-    font-size: 16px;
-    border: 1.5px solid #dbe3ee;
-    border-radius: 10px;
-    width: 180px;
-    text-align: center;
-    background: #f8fafc;
-    color: #1e293b;
-    outline: none;
-    transition: all 0.2s;
-    font-family: inherit;
-    font-weight: 600;
-  }
-
-  input::placeholder {
-    color: #94a3b8;
-    font-weight: 400;
-  }
-
-  input:focus {
-    border-color: #2563eb;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-  }
+  .status-connected { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .status-error { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
 
   .btn {
     padding: 12px 22px;
@@ -93,93 +48,20 @@
     justify-content: center;
     gap: 6px;
   }
-
-  .btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-  }
-
-  .btn:active {
-    transform: translateY(0);
-  }
-
-  .btn-connect {
-    background: #2563eb;
-  }
-  .btn-connect:hover {
-    background: #1d4ed8;
-  }
-
-  .btn-photo {
-    background: #3b82f6;
-  }
-  .btn-photo:hover {
-    background: #2563eb;
-  }
-
-  .btn-video {
-    background: #10b981;
-  }
-  .btn-video:hover {
-    background: #059669;
-  }
-
-  .btn-stop {
-    background: #ef4444;
-  }
-  .btn-stop:hover {
-    background: #dc2626;
-  }
-
-  .btn-audio {
-    background: #f59e0b;
-  }
-  .btn-audio:hover {
-    background: #d97706;
-  }
-
-  .btn-cam {
-    background: #ffffff;
-    color: #475569;
-    border: 1.5px solid #dbe3ee;
-  }
-  .btn-cam:hover {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
-  }
-
-  .btn-cam-active {
-    background: #2563eb;
-    color: #ffffff;
-    border-color: #2563eb;
-  }
-  .btn-cam-active:hover {
-    background: #1d4ed8;
-  }
-
-  #status {
-    text-align: center;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 10px 14px;
-    border-radius: 10px;
-    margin-bottom: 16px;
-    background: #ffffff;
-    color: #64748b;
-    border: 1px solid #e8edf5;
-  }
-
-  .status-connected {
-    background: #ecfdf5;
-    color: #047857;
-    border-color: #a7f3d0;
-  }
-
-  .status-error {
-    background: #fef2f2;
-    color: #b91c1c;
-    border-color: #fecaca;
-  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+  .btn:active { transform: translateY(0); }
+  .btn-photo { background: #3b82f6; }
+  .btn-photo:hover { background: #2563eb; }
+  .btn-video { background: #10b981; }
+  .btn-video:hover { background: #059669; }
+  .btn-stop { background: #ef4444; }
+  .btn-stop:hover { background: #dc2626; }
+  .btn-audio { background: #f59e0b; }
+  .btn-audio:hover { background: #d97706; }
+  .btn-cam { background: #ffffff; color: #475569; border: 1.5px solid #dbe3ee; }
+  .btn-cam:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .btn-cam-active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+  .btn-cam-active:hover { background: #1d4ed8; }
 
   .panel {
     background: #ffffff;
@@ -189,37 +71,11 @@
     box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(15,23,42,0.04);
     border: 1px solid #e8edf5;
   }
-
-  .panel h3 {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: #334155;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .camera-select {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .camera-select .btn {
-    flex: 1;
-  }
-
-  .btn-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .btn-row .btn {
-    flex: 1;
-    min-width: 110px;
-  }
+  .panel h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #334155; display: flex; align-items: center; gap: 6px; }
+  .camera-select { display: flex; gap: 8px; margin-bottom: 12px; }
+  .camera-select .btn { flex: 1; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-row .btn { flex: 1; min-width: 110px; }
 
   .files-panel {
     background: #ffffff;
@@ -228,113 +84,37 @@
     box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(15,23,42,0.04);
     border: 1px solid #e8edf5;
   }
-
-  .files-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-
-  .files-header h3 {
-    font-size: 15px;
-    font-weight: 700;
-    color: #334155;
-  }
-
+  .files-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .files-header h3 { font-size: 15px; font-weight: 700; color: #334155; }
   .refresh-btn {
-    background: #f8fafc;
-    color: #475569;
-    border: 1.5px solid #dbe3ee;
-    padding: 6px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 500;
-    font-family: inherit;
-    transition: all 0.15s;
+    background: #f8fafc; color: #475569; border: 1.5px solid #dbe3ee;
+    padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    font-weight: 500; font-family: inherit; transition: all 0.15s;
   }
-
-  .refresh-btn:hover {
-    background: #f1f5f9;
-  }
+  .refresh-btn:hover { background: #f1f5f9; }
 
   .file-item {
-    background: #f8fafc;
-    border: 1px solid #e8edf5;
-    padding: 10px 14px;
-    margin: 6px 0;
-    border-radius: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
+    background: #f8fafc; border: 1px solid #e8edf5; padding: 10px 14px;
+    margin: 6px 0; border-radius: 10px; display: flex;
+    justify-content: space-between; align-items: center; font-size: 13px;
     transition: all 0.15s;
   }
-
-  .file-item:hover {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
-  }
-
-  .file-info {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-
-  .file-emoji {
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-
-  .file-name {
-    font-weight: 500;
-    color: #334155;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .file-size {
-    font-size: 11px;
-    color: #94a3b8;
-    flex-shrink: 0;
-  }
-
+  .file-item:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .file-info { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .file-emoji { font-size: 18px; flex-shrink: 0; }
+  .file-name { font-weight: 500; color: #334155; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-size { font-size: 11px; color: #94a3b8; flex-shrink: 0; }
   .file-item a {
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: 600;
-    padding: 4px 10px;
-    background: #eff6ff;
-    border-radius: 6px;
-    border: 1px solid #bfdbfe;
-    font-size: 12px;
-    flex-shrink: 0;
-    margin-left: 8px;
-    transition: all 0.15s;
+    color: #2563eb; text-decoration: none; font-weight: 600;
+    padding: 4px 10px; background: #eff6ff; border-radius: 6px;
+    border: 1px solid #bfdbfe; font-size: 12px; flex-shrink: 0;
+    margin-left: 8px; transition: all 0.15s;
   }
-
-  .file-item a:hover {
-    background: #dbeafe;
-  }
-
-  .empty-msg {
-    text-align: center;
-    color: #94a3b8;
-    padding: 16px;
-    font-size: 13px;
-  }
-
-  #controls {
-    display: none;
-  }
-
+  .file-item a:hover { background: #dbeafe; }
+  .empty-msg { text-align: center; color: #94a3b8; padding: 16px; font-size: 13px; }
+  #controls { display: none; }
   @media (max-width: 480px) {
     .header h1 { font-size: 22px; }
-    input { width: 140px; font-size: 15px; }
     .btn { padding: 11px 16px; font-size: 14px; }
   }
 </style>
@@ -345,15 +125,10 @@
 
   <div class="header">
     <h1>📱 Camera Remote</h1>
-    <p>Control your phone camera from PC</p>
+    <p>অটো-কানেক্ট হচ্ছে...</p>
   </div>
 
-  <div class="connect-card">
-    <input id="room" placeholder="Room Code" maxlength="6" inputmode="numeric">
-    <button class="btn btn-connect" onclick="connect()">Connect</button>
-  </div>
-
-  <p id="status">Not connected</p>
+  <p id="status">Connecting...</p>
 
   <div id="controls">
 
@@ -404,92 +179,58 @@
 let ws;
 let photoCam = 'front';
 let videoCam = 'back';
+const ROOM_CODE = 'phone'; // ফিক্সড রুম কোড
 
 function connect() {
-  const room = document.getElementById('room').value.trim();
-  if (!room) return alert('Room code din');
-  ws = new WebSocket('wss://' + location.host + '?role=pc&room=' + room);
-
+  ws = new WebSocket('wss://' + location.host + '?role=pc&room=' + ROOM_CODE);
   ws.onopen = function() {
     const s = document.getElementById('status');
-    s.textContent = 'Connected to room ' + room;
+    s.textContent = '✅ Phone connected';
     s.className = 'status-connected';
     document.getElementById('controls').style.display = 'block';
     updateButtons();
   };
-
   ws.onerror = function() {
     const s = document.getElementById('status');
-    s.textContent = 'Connection error';
+    s.textContent = '❌ Connection error';
     s.className = 'status-error';
   };
-
   ws.onclose = function() {
     const s = document.getElementById('status');
-    s.textContent = 'Disconnected';
+    s.textContent = '❌ Phone disconnected';
     s.className = 'status-error';
     document.getElementById('controls').style.display = 'none';
   };
 }
-
-function send(cmd) {
-  if (ws && ws.readyState === 1) ws.send(cmd);
-}
-
-function setPhotoCam(cam) {
-  photoCam = cam;
-  send('photo_cam_' + cam);
-  updateButtons();
-}
-
-function setVideoCam(cam) {
-  videoCam = cam;
-  send('video_cam_' + cam);
-  updateButtons();
-}
+function send(cmd) { if (ws && ws.readyState === 1) ws.send(cmd); }
+function setPhotoCam(cam) { photoCam = cam; send('photo_cam_' + cam); updateButtons(); }
+function setVideoCam(cam) { videoCam = cam; send('video_cam_' + cam); updateButtons(); }
 
 function updateButtons() {
-  document.getElementById('photoFront').className =
-    photoCam === 'front' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
-  document.getElementById('photoBack').className =
-    photoCam === 'back' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
-  document.getElementById('videoFront').className =
-    videoCam === 'front' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
-  document.getElementById('videoBack').className =
-    videoCam === 'back' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
+  document.getElementById('photoFront').className = photoCam === 'front' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
+  document.getElementById('photoBack').className = photoCam === 'back' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
+  document.getElementById('videoFront').className = videoCam === 'front' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
+  document.getElementById('videoBack').className = videoCam === 'back' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
 }
 
 function loadFiles() {
-  fetch('/files')
-    .then(function(r) { return r.json(); })
-    .then(function(files) {
-      var list = document.getElementById('fileList');
-      if (files.length === 0) {
-        list.innerHTML = '<p class="empty-msg">No files yet</p>';
-        return;
-      }
-      var html = '';
-      for (var i = 0; i < files.length; i++) {
-        var f = files[i];
-        var emoji = f.name.endsWith('.jpg') ? '📸' :
-                    f.name.endsWith('.mp4') ? '🎥' : '🎤';
-        html += '<div class="file-item">' +
-                  '<div class="file-info">' +
-                    '<span class="file-emoji">' + emoji + '</span>' +
-                    '<span class="file-name">' + f.name + '</span>' +
-                    '<span class="file-size">' + (f.size/1024).toFixed(1) + ' KB</span>' +
-                  '</div>' +
-                  '<a href="/download/' + f.name + '">Download</a>' +
-                '</div>';
-      }
-      list.innerHTML = html;
-    })
-    .catch(function() {
-      document.getElementById('fileList').innerHTML =
-        '<p class="empty-msg">Failed to load files</p>';
-    });
+  fetch('/files').then(function(r) { return r.json(); }).then(function(files) {
+    var list = document.getElementById('fileList');
+    if (files.length === 0) { list.innerHTML = '<p class="empty-msg">No files yet</p>'; return; }
+    var html = '';
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      var emoji = f.name.endsWith('.jpg') ? '📸' : f.name.endsWith('.mp4') ? '🎥' : '🎤';
+      html += '<div class="file-item"><div class="file-info"><span class="file-emoji">' + emoji + '</span><span class="file-name">' + f.name + '</span><span class="file-size">' + (f.size/1024).toFixed(1) + ' KB</span></div><a href="/download/' + f.name + '">Download</a></div>';
+    }
+    list.innerHTML = html;
+  }).catch(function() {
+    document.getElementById('fileList').innerHTML = '<p class="empty-msg">Failed to load files</p>';
+  });
 }
 
+// অটো কানেক্ট
+connect();
 loadFiles();
 setInterval(loadFiles, 10000);
 </script>
