@@ -8,7 +8,6 @@ const app = express();
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
 
-// ফাইল সেভ করার ফোল্ডার (Render সার্ভারে)
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR);
 
@@ -34,7 +33,6 @@ wss.on('connection', (ws, req) => {
     }
 });
 
-// ফাইল আপলোড রিসিভ
 app.post('/upload/:filename', (req, res) => {
     try {
         const filename = req.params.filename;
@@ -47,7 +45,6 @@ app.post('/upload/:filename', (req, res) => {
     }
 });
 
-// ফাইল লিস্ট
 app.get('/files', (req, res) => {
     try {
         const files = fs.readdirSync(UPLOAD_DIR).map(f => {
@@ -60,7 +57,6 @@ app.get('/files', (req, res) => {
     }
 });
 
-// ফাইল ডাউনলোড
 app.get('/download/:filename', (req, res) => {
     const filePath = path.join(UPLOAD_DIR, req.params.filename);
     if (fs.existsSync(filePath)) {
