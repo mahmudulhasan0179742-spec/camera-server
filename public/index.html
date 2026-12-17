@@ -179,32 +179,68 @@
 let ws;
 let photoCam = 'front';
 let videoCam = 'back';
-const ROOM_CODE = 'phone'; // ফিক্সড রুম কোড
+const ROOM_CODE = 'phone';
+let statusTimeout = null;
 
 function connect() {
   ws = new WebSocket('wss://' + location.host + '?role=pc&room=' + ROOM_CODE);
+
   ws.onopen = function() {
-    const s = document.getElementById('status');
-    s.textContent = '✅ Phone connected';
-    s.className = 'status-connected';
-    document.getElementById('controls').style.display = 'block';
+    updateStatus('🔗 Connected to server', 'status-connected');
     updateButtons();
   };
-  ws.onerror = function() {
-    const s = document.getElementById('status');
-    s.textContent = '❌ Connection error';
-    s.className = 'status-error';
+
+  ws.onmessage = function(event) {
+    if (event.data === 'PHONE_ONLINE') {
+      updateStatus('✅ Phone Online', 'status-connected');
+      document.getElementById('controls').style.display = 'block';
+      resetStatusTimeout();
+    } else if (event.data === 'PHONE_OFFLINE') {
+      updateStatus('❌ Phone Offline', 'status-error');
+      document.getElementById('controls').style.display = 'none';
+    }
   };
+
+  ws.onerror = function() {
+    updateStatus('❌ Server error', 'status-error');
+  };
+
   ws.onclose = function() {
-    const s = document.getElementById('status');
-    s.textContent = '❌ Phone disconnected';
-    s.className = 'status-error';
+    updateStatus('❌ Disconnected from server', 'status-error');
     document.getElementById('controls').style.display = 'none';
+    setTimeout(connect, 3000);
   };
 }
-function send(cmd) { if (ws && ws.readyState === 1) ws.send(cmd); }
-function setPhotoCam(cam) { photoCam = cam; send('photo_cam_' + cam); updateButtons(); }
-function setVideoCam(cam) { videoCam = cam; send('video_cam_' + cam); updateButtons(); }
+
+function updateStatus(text, className) {
+  const s = document.getElementById('status');
+  s.textContent = text;
+  s.className = className;
+}
+
+function resetStatusTimeout() {
+  if (statusTimeout) clearTimeout(statusTimeout);
+  statusTimeout = setTimeout(function() {
+    updateStatus('⚠️ Phone Offline', 'status-error');
+    document.getElementById('controls').style.display = 'none';
+  }, 15000);
+}
+
+function send(cmd) {
+  if (ws && ws.readyState === 1) ws.send(cmd);
+}
+
+function setPhotoCam(cam) {
+  photoCam = cam;
+  send('photo_cam_' + cam);
+  updateButtons();
+}
+
+function setVideoCam(cam) {
+  videoCam = cam;
+  send('video_cam_' + cam);
+  updateButtons();
+}
 
 function updateButtons() {
   document.getElementById('photoFront').className = photoCam === 'front' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
@@ -229,7 +265,6 @@ function loadFiles() {
   });
 }
 
-// অটো কানেক্ট
 connect();
 loadFiles();
 setInterval(loadFiles, 10000);
