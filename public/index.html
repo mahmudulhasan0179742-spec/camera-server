@@ -33,6 +33,37 @@
   .status-connected { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
   .status-error { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
 
+  .phone-selector {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(15,23,42,0.04);
+    border: 1px solid #e8edf5;
+  }
+  .phone-selector h3 {
+    font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #334155;
+  }
+  .phone-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1.5px solid #dbe3ee;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #f8fafc;
+    color: #475569;
+    margin: 4px;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .phone-btn:hover { background: #f1f5f9; }
+  .phone-btn-active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+
   .btn {
     padding: 12px 22px;
     font-size: 15px;
@@ -125,10 +156,15 @@
 
   <div class="header">
     <h1>📱 Camera Remote</h1>
-    <p>অটো-কানেক্ট হচ্ছে...</p>
+    <p>Multi-Phone Control</p>
   </div>
 
   <p id="status">Connecting...</p>
+
+  <div class="phone-selector" id="phoneSelector">
+    <h3>📱 Select Phone</h3>
+    <div id="phoneList"></div>
+  </div>
 
   <div id="controls">
 
@@ -179,25 +215,25 @@
 let ws;
 let photoCam = 'front';
 let videoCam = 'back';
-const ROOM_CODE = 'phone';
-let statusTimeout = null;
+let currentPhone = null;
+let phones = [];
 
 function connect() {
-  ws = new WebSocket('wss://' + location.host + '?role=pc&room=' + ROOM_CODE);
+  ws = new WebSocket('wss://' + location.host + '?role=pc&room=all');
 
   ws.onopen = function() {
     updateStatus('🔗 Connected to server', 'status-connected');
-    updateButtons();
   };
 
   ws.onmessage = function(event) {
-    if (event.data === 'PHONE_ONLINE') {
-      updateStatus('✅ Phone Online', 'status-connected');
-      document.getElementById('controls').style.display = 'block';
-      resetStatusTimeout();
-    } else if (event.data === 'PHONE_OFFLINE') {
-      updateStatus('❌ Phone Offline', 'status-error');
-      document.getElementById('controls').style.display = 'none';
+    try {
+      const data = JSON.parse(event.data);
+      if (data.type === 'phone_list') {
+        phones = data.phones;
+        updatePhoneList();
+      }
+    } catch (e) {
+      // পুরনো ফরম্যাট
     }
   };
 
@@ -206,10 +242,38 @@ function connect() {
   };
 
   ws.onclose = function() {
-    updateStatus('❌ Disconnected from server', 'status-error');
-    document.getElementById('controls').style.display = 'none';
+    updateStatus('❌ Disconnected', 'status-error');
     setTimeout(connect, 3000);
   };
+}
+
+function updatePhoneList() {
+  const list = document.getElementById('phoneList');
+  if (phones.length === 0) {
+    list.innerHTML = '<p class="empty-msg">কোনো ফোন অনলাইনে নেই</p>';
+    document.getElementById('controls').style.display = 'none';
+    updateStatus('❌ No phones online', 'status-error');
+    return;
+  }
+  
+  let html = '';
+  for (const p of phones) {
+    const active = currentPhone === p.room ? 'phone-btn-active' : '';
+    html += '<button class="phone-btn ' + active + '" onclick="selectPhone(\'' + p.room + '\')">📱 ' + p.room + '</button>';
+  }
+  list.innerHTML = html;
+  
+  if (!currentPhone && phones.length > 0) {
+    selectPhone(phones[0].room);
+  }
+}
+
+function selectPhone(room) {
+  currentPhone = room;
+  updatePhoneList();
+  updateStatus('✅ Connected to ' + room, 'status-connected');
+  document.getElementById('controls').style.display = 'block';
+  updateButtons();
 }
 
 function updateStatus(text, className) {
@@ -218,16 +282,9 @@ function updateStatus(text, className) {
   s.className = className;
 }
 
-function resetStatusTimeout() {
-  if (statusTimeout) clearTimeout(statusTimeout);
-  statusTimeout = setTimeout(function() {
-    updateStatus('⚠️ Phone Offline', 'status-error');
-    document.getElementById('controls').style.display = 'none';
-  }, 15000);
-}
-
 function send(cmd) {
-  if (ws && ws.readyState === 1) ws.send(cmd);
+  if (!currentPhone || !ws || ws.readyState !== 1) return;
+  ws.send(JSON.stringify({ cmd: cmd, room: currentPhone }));
 }
 
 function setPhotoCam(cam) {
