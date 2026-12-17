@@ -11,7 +11,6 @@
   .btn-video { background: #4CAF50; color: white; }
   .btn-stop { background: #f44336; color: white; }
   .btn-audio { background: #FF9800; color: white; }
-  .btn-cam { background: #9C27B0; color: white; }
   #status { margin: 20px; font-size: 16px; color: #333; }
   #files { margin-top: 30px; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; }
   .file-item { background: white; padding: 10px; margin: 5px; border-radius: 6px; display: flex; justify-content: space-between; }
@@ -25,12 +24,8 @@
   </div>
   <p id="status">Not connected</p>
   <div id="controls" style="display:none">
-    <div style="margin-bottom:10px;">
-      <button class="btn-cam" onclick="send('camera_front')">Front Camera</button>
-      <button class="btn-cam" onclick="send('camera_back')">Back Camera</button>
-    </div>
-    <button class="btn-photo" onclick="send('photo')">Photo</button><br>
-    <button class="btn-video" onclick="send('video_start')">Video Start</button>
+    <button class="btn-photo" onclick="send('photo')">Photo (Front)</button><br>
+    <button class="btn-video" onclick="send('video_start')">Video Start (Back)</button>
     <button class="btn-stop" onclick="send('video_stop')">Video Stop</button><br>
     <button class="btn-audio" onclick="send('audio_start')">Audio Start</button>
     <button class="btn-stop" onclick="send('audio_stop')">Audio Stop</button>
