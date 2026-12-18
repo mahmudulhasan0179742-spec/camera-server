@@ -125,6 +125,40 @@
     font-size: 13px; color: #475569; margin-top: 6px; margin-left: 26px;
     line-height: 1.5; word-wrap: break-word; white-space: pre-wrap;
   }
+
+  /* File preview */
+  .file-preview {
+    background: #ffffff; border: 1px solid #e8edf5; border-radius: 12px;
+    padding: 10px; margin: 8px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .file-preview img {
+    width: 100%; max-height: 250px; object-fit: contain;
+    border-radius: 8px; display: block;
+  }
+  .file-preview video {
+    width: 100%; max-height: 250px; border-radius: 8px; display: block;
+  }
+  .file-preview audio {
+    width: 100%; display: block;
+  }
+  .file-actions {
+    display: flex; gap: 8px; margin-top: 10px;
+  }
+  .file-actions a {
+    flex: 1; text-align: center; text-decoration: none;
+    padding: 8px 12px; border-radius: 8px; font-size: 13px;
+    font-weight: 600; transition: all 0.15s;
+  }
+  .file-actions .view-btn {
+    background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe;
+  }
+  .file-actions .view-btn:hover { background: #dbeafe; }
+  .file-actions .download-btn {
+    background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+  }
+  .file-actions .download-btn:hover { background: #d1fae5; }
+
   @media (max-width: 480px) {
     .header h1 { font-size: 22px; }
     .btn { padding: 11px 16px; font-size: 14px; }
@@ -397,11 +431,39 @@ function showBattery(data) {
 function loadFiles() {
   fetch('/files').then(r => r.json()).then(files => {
     const list = document.getElementById('fileList');
-    if (files.length === 0) { list.innerHTML = '<p class="empty-msg">No files yet</p>'; return; }
+    if (files.length === 0) {
+      list.innerHTML = '<p class="empty-msg">No files yet</p>';
+      return;
+    }
     let html = '';
     for (const f of files) {
-      const emoji = f.name.endsWith('.jpg') ? '📸' : f.name.endsWith('.mp4') ? '🎥' : '🎤';
-      html += '<div class="file-item"><div class="file-info"><span class="file-emoji">' + emoji + '</span><span class="file-name">' + f.name + '</span><span class="file-size">' + (f.size/1024).toFixed(1) + ' KB</span></div><a href="/download/' + f.name + '">Download</a></div>';
+      const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(f.name);
+      const isVideo = /\.(mp4|webm|mkv)$/i.test(f.name);
+      const isAudio = /\.(mp3|3gp|wav|m4a)$/i.test(f.name);
+      
+      let preview = '';
+      if (isImage) {
+        preview = '<img src="/preview/' + f.name + '" alt="' + f.name + '" />';
+      } else if (isVideo) {
+        preview = '<video controls><source src="/preview/' + f.name + '" type="video/mp4"></video>';
+      } else if (isAudio) {
+        preview = '<audio controls><source src="/preview/' + f.name + '"></audio>';
+      }
+      
+      const emoji = isImage ? '🖼️' : isVideo ? '🎥' : isAudio ? '🎵' : '📄';
+      
+      html += '<div class="file-preview">' +
+                preview +
+                '<div class="file-info">' +
+                  '<span class="file-emoji">' + emoji + '</span>' +
+                  '<span class="file-name">' + escapeHtml(f.name) + '</span>' +
+                  '<span class="file-size">' + (f.size/1024).toFixed(1) + ' KB</span>' +
+                '</div>' +
+                '<div class="file-actions">' +
+                  '<a class="view-btn" href="/preview/' + f.name + '" target="_blank">👁️ View</a>' +
+                  '<a class="download-btn" href="/download/' + f.name + '">⬇️ Download</a>' +
+                '</div>' +
+              '</div>';
     }
     list.innerHTML = html;
   }).catch(() => {
