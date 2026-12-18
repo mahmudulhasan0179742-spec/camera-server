@@ -62,12 +62,12 @@ wss.on('connection', (ws, req) => {
     }
 });
 
-// Heartbeat timeout চেক
+// Heartbeat timeout — ৩০ সেকেন্ড
 setInterval(() => {
     const now = Date.now();
     let changed = false;
     for (const room in phones) {
-        if (now - phones[room].lastPing > 15000) {
+        if (now - phones[room].lastPing > 30000) {
             console.log(`Phone ${room} timed out`);
             try { phones[room].ws.terminate(); } catch (e) {}
             delete phones[room];
@@ -75,7 +75,7 @@ setInterval(() => {
         }
     }
     if (changed) broadcastPhoneList();
-}, 5000);
+}, 10000);
 
 function sendPhoneList(ws) {
     const list = Object.keys(phones).map(room => ({ room: room, online: true }));
