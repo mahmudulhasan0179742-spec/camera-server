@@ -24,11 +24,9 @@ wss.on('connection', (ws, req) => {
     const room = url.searchParams.get('room');
 
     if (role === 'phone') {
-        // পুরনো কানেকশন থাকলে terminate করুন
         if (phones[room] && phones[room].ws) {
             try { phones[room].ws.terminate(); } catch (e) {}
         }
-
         phones[room] = { ws: ws, lastPing: Date.now() };
         console.log(`Phone joined room ${room}`);
         broadcastPhoneList();
@@ -37,6 +35,8 @@ wss.on('connection', (ws, req) => {
             const text = msg.toString();
             if (text === 'PING') {
                 if (phones[room]) phones[room].lastPing = Date.now();
+            } else if (text.startsWith('{')) {
+                broadcastToPCs(text);
             }
         });
 
@@ -70,13 +70,10 @@ wss.on('connection', (ws, req) => {
             } catch (e) {}
         });
 
-        ws.on('close', () => {
-            pcClients.delete(ws);
-        });
+        ws.on('close', () => pcClients.delete(ws));
     }
 });
 
-// Heartbeat timeout — ৩০ সেকেন্ড
 setInterval(() => {
     const now = Date.now();
     let changed = false;
@@ -106,14 +103,18 @@ function broadcastPhoneList() {
     });
 }
 
+function broadcastToPCs(message) {
+    pcClients.forEach(pc => {
+        if (pc.readyState === WebSocket.OPEN) pc.send(message);
+    });
+}
+
 app.post('/upload/:filename', (req, res) => {
     try {
         const filePath = path.join(UPLOAD_DIR, req.params.filename);
         fs.writeFileSync(filePath, req.body);
         res.json({ ok: true, file: req.params.filename });
-    } catch (e) {
-        res.status(500).json({ ok: false, error: e.message });
-    }
+    } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
 });
 
 app.get('/files', (req, res) => {
@@ -123,9 +124,7 @@ app.get('/files', (req, res) => {
             return { name: f, size: stats.size, time: stats.mtime };
         });
         res.json(files);
-    } catch (e) {
-        res.json([]);
-    }
+    } catch (e) { res.json([]); }
 });
 
 app.get('/download/:filename', (req, res) => {
