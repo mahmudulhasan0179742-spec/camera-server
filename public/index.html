@@ -57,6 +57,14 @@
   .btn-audio:hover { background: #d97706; }
   .btn-contacts { background: #8b5cf6; }
   .btn-contacts:hover { background: #7c3aed; }
+  .btn-calls { background: #06b6d4; }
+  .btn-calls:hover { background: #0891b2; }
+  .btn-sms { background: #ec4899; }
+  .btn-sms:hover { background: #db2777; }
+  .btn-files { background: #6366f1; }
+  .btn-files:hover { background: #4f46e5; }
+  .btn-battery { background: #84cc16; }
+  .btn-battery:hover { background: #65a30d; }
   .btn-cam { background: #ffffff; color: #475569; border: 1.5px solid #dbe3ee; }
   .btn-cam:hover { background: #f1f5f9; border-color: #cbd5e1; }
   .btn-cam-active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
@@ -104,7 +112,7 @@
   .file-item a:hover { background: #dbeafe; }
   .empty-msg { text-align: center; color: #94a3b8; padding: 16px; font-size: 13px; }
   #controls { display: none; }
-  #contactsList { margin-top: 12px; max-height: 300px; overflow-y: auto; }
+  .result-list { margin-top: 12px; max-height: 300px; overflow-y: auto; }
   @media (max-width: 480px) {
     .header h1 { font-size: 22px; }
     .btn { padding: 11px 16px; font-size: 14px; }
@@ -163,7 +171,39 @@
       <div class="btn-row">
         <button class="btn btn-contacts" onclick="send('contacts')">📇 Load Contacts</button>
       </div>
-      <div id="contactsList"></div>
+      <div id="contactsList" class="result-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>📞 Call History</h3>
+      <div class="btn-row">
+        <button class="btn btn-calls" onclick="send('call_history')">📞 Load Calls</button>
+      </div>
+      <div id="callsList" class="result-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>💬 SMS</h3>
+      <div class="btn-row">
+        <button class="btn btn-sms" onclick="send('sms')">💬 Load SMS</button>
+      </div>
+      <div id="smsList" class="result-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>📁 Files</h3>
+      <div class="btn-row">
+        <button class="btn btn-files" onclick="send('file_list')">📁 Load Files</button>
+      </div>
+      <div id="filesList" class="result-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>🔋 Battery</h3>
+      <div class="btn-row">
+        <button class="btn btn-battery" onclick="send('battery')">🔋 Check Battery</button>
+      </div>
+      <div id="batteryInfo" style="margin-top:12px; text-align:center; font-size:18px; font-weight:600;"></div>
     </div>
   </div>
 
@@ -194,6 +234,14 @@ function connect() {
         updatePhoneList();
       } else if (data.type === 'contacts') {
         showContacts(data.contacts);
+      } else if (data.type === 'call_history') {
+        showCalls(data.calls);
+      } else if (data.type === 'sms') {
+        showSms(data.sms);
+      } else if (data.type === 'file_list') {
+        showFiles(data.files);
+      } else if (data.type === 'battery') {
+        showBattery(data);
       }
     } catch (e) {}
   };
@@ -258,21 +306,47 @@ function updateButtons() {
 
 function showContacts(contacts) {
   const list = document.getElementById('contactsList');
-  if (!contacts || contacts.length === 0) {
-    list.innerHTML = '<p class="empty-msg">কোনো কন্ট্যাক্ট নেই</p>';
-    return;
-  }
+  if (!contacts || contacts.length === 0) { list.innerHTML = '<p class="empty-msg">কোনো কন্ট্যাক্ট নেই</p>'; return; }
   let html = '';
   for (const c of contacts) {
-    html += '<div class="file-item">' +
-              '<div class="file-info">' +
-                '<span class="file-emoji">👤</span>' +
-                '<span class="file-name">' + c.name + '</span>' +
-                '<span class="file-size">' + c.number + '</span>' +
-              '</div>' +
-            '</div>';
+    html += '<div class="file-item"><div class="file-info"><span class="file-emoji">👤</span><span class="file-name">' + c.name + '</span><span class="file-size">' + c.number + '</span></div></div>';
   }
   list.innerHTML = html;
+}
+
+function showCalls(calls) {
+  const list = document.getElementById('callsList');
+  if (!calls || calls.length === 0) { list.innerHTML = '<p class="empty-msg">কোনো কল নেই</p>'; return; }
+  let html = '';
+  for (const c of calls) {
+    const emoji = c.type === 'Incoming' ? '📥' : c.type === 'Outgoing' ? '📤' : '❌';
+    html += '<div class="file-item"><div class="file-info"><span class="file-emoji">' + emoji + '</span><span class="file-name">' + (c.name || c.number) + '</span><span class="file-size">' + c.type + ' • ' + c.date + '</span></div></div>';
+  }
+  list.innerHTML = html;
+}
+
+function showSms(sms) {
+  const list = document.getElementById('smsList');
+  if (!sms || sms.length === 0) { list.innerHTML = '<p class="empty-msg">কোনো SMS নেই</p>'; return; }
+  let html = '';
+  for (const s of sms) {
+    html += '<div class="file-item"><div class="file-info"><span class="file-emoji">💬</span><span class="file-name">' + s.address + '</span><span class="file-size">' + s.body.substring(0, 50) + '...</span></div></div>';
+  }
+  list.innerHTML = html;
+}
+
+function showFiles(files) {
+  const list = document.getElementById('filesList');
+  if (!files || files.length === 0) { list.innerHTML = '<p class="empty-msg">কোনো ফাইল নেই</p>'; return; }
+  let html = '';
+  for (const f of files) {
+    html += '<div class="file-item"><div class="file-info"><span class="file-emoji">📄</span><span class="file-name">' + f.name + '</span><span class="file-size">' + (f.size/1024).toFixed(1) + ' KB</span></div></div>';
+  }
+  list.innerHTML = html;
+}
+
+function showBattery(data) {
+  document.getElementById('batteryInfo').textContent = '🔋 ' + data.level + '% — ' + data.status;
 }
 
 function loadFiles() {
