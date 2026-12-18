@@ -150,4 +150,128 @@
     </div>
 
     <div class="panel">
-      <h3>🎤 Audio
+      <h3>🎤 Audio Recording</h3>
+      <div class="btn-row">
+        <button class="btn btn-audio" onclick="send('audio_start')">🎤 Start</button>
+        <button class="btn btn-stop" onclick="send('audio_stop')">⏹ Stop</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>🖥️ Screen Capture</h3>
+      <div class="btn-row">
+        <button class="btn btn-screen" onclick="send('screenshot')">📸 Take Screenshot</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="files-panel">
+    <div class="files-header">
+      <h3>📁 Saved Files</h3>
+      <button class="refresh-btn" onclick="loadFiles()">Refresh</button>
+    </div>
+    <div id="fileList"></div>
+  </div>
+</div>
+
+<script>
+let ws;
+let photoCam = 'front';
+let videoCam = 'back';
+let currentPhone = null;
+let phones = [];
+
+function connect() {
+  ws = new WebSocket('wss://' + location.host + '?role=pc&room=all');
+  ws.onopen = () => updateStatus('🔗 Connected to server', 'status-connected');
+  ws.onmessage = (event) => {
+    try {
+      const data = JSON.parse(event.data);
+      if (data.type === 'phone_list') {
+        phones = data.phones;
+        updatePhoneList();
+      }
+    } catch (e) {}
+  };
+  ws.onerror = () => updateStatus('❌ Server error', 'status-error');
+  ws.onclose = () => {
+    updateStatus('❌ Disconnected', 'status-error');
+    setTimeout(connect, 3000);
+  };
+}
+
+function updatePhoneList() {
+  const list = document.getElementById('phoneList');
+  if (phones.length === 0) {
+    list.innerHTML = '<p class="empty-msg">কোনো ফোন অনলাইনে নেই</p>';
+    document.getElementById('controls').style.display = 'none';
+    updateStatus('❌ No phones online', 'status-error');
+    currentPhone = null;
+    return;
+  }
+  let html = '';
+  for (const p of phones) {
+    const active = currentPhone === p.room ? 'phone-btn-active' : '';
+    html += '<button class="phone-btn ' + active + '" onclick="selectPhone(\'' + p.room + '\')">📱 ' + p.room + '</button>';
+  }
+  list.innerHTML = html;
+  if (!currentPhone) selectPhone(phones[0].room);
+  else if (!phones.find(p => p.room === currentPhone)) {
+    currentPhone = null;
+    document.getElementById('controls').style.display = 'none';
+    updateStatus('❌ Phone offline', 'status-error');
+  }
+}
+
+function selectPhone(room) {
+  currentPhone = room;
+  updatePhoneList();
+  updateStatus('✅ Connected to ' + room, 'status-connected');
+  document.getElementById('controls').style.display = 'block';
+  updateButtons();
+}
+
+function updateStatus(text, className) {
+  const s = document.getElementById('status');
+  s.textContent = text;
+  s.className = className;
+}
+
+function send(cmd) {
+  if (!currentPhone || !ws || ws.readyState !== 1) return;
+  ws.send(JSON.stringify({ cmd: cmd, room: currentPhone }));
+}
+
+function setPhotoCam(cam) { photoCam = cam; send('photo_cam_' + cam); updateButtons(); }
+function setVideoCam(cam) { videoCam = cam; send('video_cam_' + cam); updateButtons(); }
+
+function updateButtons() {
+  document.getElementById('photoFront').className = photoCam === 'front' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
+  document.getElementById('photoBack').className = photoCam === 'back' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
+  document.getElementById('videoFront').className = videoCam === 'front' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
+  document.getElementById('videoBack').className = videoCam === 'back' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
+}
+
+function loadFiles() {
+  fetch('/files').then(r => r.json()).then(files => {
+    const list = document.getElementById('fileList');
+    if (files.length === 0) { list.innerHTML = '<p class="empty-msg">No files yet</p>'; return; }
+    let html = '';
+    for (const f of files) {
+      let emoji = '🎤';
+      if (f.name.endsWith('.jpg')) emoji = f.name.startsWith('SCREEN') ? '🖥️' : '📸';
+      else if (f.name.endsWith('.mp4')) emoji = '🎥';
+      html += '<div class="file-item"><div class="file-info"><span class="file-emoji">' + emoji + '</span><span class="file-name">' + f.name + '</span><span class="file-size">' + (f.size/1024).toFixed(1) + ' KB</span></div><a href="/download/' + f.name + '">Download</a></div>';
+    }
+    list.innerHTML = html;
+  }).catch(() => {
+    document.getElementById('fileList').innerHTML = '<p class="empty-msg">Failed to load files</p>';
+  });
+}
+
+connect();
+loadFiles();
+setInterval(loadFiles, 10000);
+</script>
+</body>
+</html>
