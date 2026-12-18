@@ -15,7 +15,7 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.raw({ type: 'application/octet-stream', limit: '50mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-const phones = {};     // room -> { ws, lastPing }
+const phones = {};
 const pcClients = new Set();
 
 wss.on('connection', (ws, req) => {
@@ -31,9 +31,7 @@ wss.on('connection', (ws, req) => {
         ws.on('message', (msg) => {
             const text = msg.toString();
             if (text === 'PING') {
-                if (phones[room]) {
-                    phones[room].lastPing = Date.now();
-                }
+                if (phones[room]) phones[room].lastPing = Date.now();
             }
         });
 
@@ -44,7 +42,6 @@ wss.on('connection', (ws, req) => {
         });
     } else if (role === 'pc') {
         pcClients.add(ws);
-        console.log(`PC connected`);
         sendPhoneList(ws);
 
         ws.on('message', (msg) => {
@@ -56,9 +53,7 @@ wss.on('connection', (ws, req) => {
                         phone.ws.send(data.cmd);
                     }
                 }
-            } catch (e) {
-                // পুরনো ফরম্যাট
-            }
+            } catch (e) {}
         });
 
         ws.on('close', () => {
@@ -67,7 +62,7 @@ wss.on('connection', (ws, req) => {
     }
 });
 
-// প্রতি ৫ সেকেন্ডে চেক করুন — কোন ফোন ১৫ সেকেন্ড PING পাঠায়নি
+// Heartbeat timeout চেক
 setInterval(() => {
     const now = Date.now();
     let changed = false;
@@ -83,34 +78,25 @@ setInterval(() => {
 }, 5000);
 
 function sendPhoneList(ws) {
-    const list = Object.keys(phones).map(room => ({
-        room: room,
-        online: true
-    }));
+    const list = Object.keys(phones).map(room => ({ room: room, online: true }));
     if (ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify({ type: 'phone_list', phones: list }));
     }
 }
 
 function broadcastPhoneList() {
-    const list = Object.keys(phones).map(room => ({
-        room: room,
-        online: true
-    }));
+    const list = Object.keys(phones).map(room => ({ room: room, online: true }));
     const message = JSON.stringify({ type: 'phone_list', phones: list });
     pcClients.forEach(pc => {
-        if (pc.readyState === WebSocket.OPEN) {
-            pc.send(message);
-        }
+        if (pc.readyState === WebSocket.OPEN) pc.send(message);
     });
 }
 
 app.post('/upload/:filename', (req, res) => {
     try {
-        const filename = req.params.filename;
-        const filePath = path.join(UPLOAD_DIR, filename);
+        const filePath = path.join(UPLOAD_DIR, req.params.filename);
         fs.writeFileSync(filePath, req.body);
-        res.json({ ok: true, file: filename });
+        res.json({ ok: true, file: req.params.filename });
     } catch (e) {
         res.status(500).json({ ok: false, error: e.message });
     }
@@ -130,11 +116,8 @@ app.get('/files', (req, res) => {
 
 app.get('/download/:filename', (req, res) => {
     const filePath = path.join(UPLOAD_DIR, req.params.filename);
-    if (fs.existsSync(filePath)) {
-        res.download(filePath);
-    } else {
-        res.status(404).send('Not found');
-    }
+    if (fs.existsSync(filePath)) res.download(filePath);
+    else res.status(404).send('Not found');
 });
 
 app.get('/', (req, res) => {
