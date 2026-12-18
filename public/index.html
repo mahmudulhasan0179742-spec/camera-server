@@ -1,4 +1,4 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
@@ -116,14 +116,14 @@
   .file-item a:hover { background: #dbeafe; }
   .empty-msg { text-align: center; color: #94a3b8; padding: 16px; font-size: 13px; }
   #controls { display: none; }
-  .result-list { margin-top: 12px; max-height: 400px; overflow-y: auto; }
+  .result-list { margin-top: 12px; max-height: 450px; overflow-y: auto; }
   .result-item {
     background: #f8fafc; border: 1px solid #e8edf5; padding: 12px 14px;
     margin: 6px 0; border-radius: 10px; transition: all 0.15s;
   }
   .result-item:hover { background: #f1f5f9; border-color: #cbd5e1; }
-  .result-header { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #334155; margin-bottom: 4px; }
-  .result-header .emoji { font-size: 18px; }
+  .result-header { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #334155; margin-bottom: 4px; word-break: break-all; }
+  .result-header .emoji { font-size: 18px; flex-shrink: 0; }
   .result-meta { font-size: 12px; color: #64748b; margin-left: 26px; }
   .result-body {
     font-size: 13px; color: #475569; margin-top: 6px; margin-left: 26px;
@@ -134,16 +134,9 @@
     padding: 10px; margin: 8px 0;
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
   }
-  .file-preview img {
-    width: 100%; max-height: 250px; object-fit: contain;
-    border-radius: 8px; display: block;
-  }
-  .file-preview video {
-    width: 100%; max-height: 250px; border-radius: 8px; display: block;
-  }
-  .file-preview audio {
-    width: 100%; display: block;
-  }
+  .file-preview img { width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px; display: block; }
+  .file-preview video { width: 100%; max-height: 250px; border-radius: 8px; display: block; }
+  .file-preview audio { width: 100%; display: block; }
   .file-actions { display: flex; gap: 8px; margin-top: 10px; }
   .file-actions a {
     flex: 1; text-align: center; text-decoration: none;
@@ -165,11 +158,6 @@
     background: #f1f5f9;
   }
   .gallery-item:hover { border-color: #2563eb; transform: scale(1.03); }
-  .gallery-item .video-badge {
-    position: absolute; top: 4px; right: 4px;
-    background: rgba(0,0,0,0.7); color: #fff;
-    padding: 2px 6px; border-radius: 4px; font-size: 12px;
-  }
   .gallery-viewer {
     position: fixed; top: 0; left: 0; right: 0; bottom: 0;
     background: rgba(0,0,0,0.9); z-index: 1000;
@@ -191,6 +179,12 @@
     color: #fff; text-decoration: none; padding: 8px 16px;
     background: #2563eb; border-radius: 8px; font-size: 14px;
   }
+  .view-upload-btn {
+    margin-top: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;
+    background: #6366f1; color: #fff; border: none; border-radius: 8px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .view-upload-btn:hover { background: #4f46e5; }
   @media (max-width: 480px) {
     .header h1 { font-size: 22px; }
     .btn { padding: 11px 16px; font-size: 14px; }
@@ -270,16 +264,16 @@
     </div>
 
     <div class="panel">
-      <h3>📁 Files</h3>
+      <h3>📁 All Phone Files</h3>
       <div class="btn-row">
-        <button class="btn btn-files" onclick="send('file_list')">📁 Load Files</button>
+        <button class="btn btn-files" onclick="send('file_list')">📁 Load All Files</button>
         <button class="btn btn-sync" onclick="send('sync_files')">🔄 Sync Saved</button>
       </div>
       <div id="filesList" class="result-list"></div>
     </div>
 
     <div class="panel">
-      <h3>🖼️ Gallery</h3>
+      <h3>🖼️ Gallery (Photos & Videos)</h3>
       <div class="btn-row">
         <button class="btn btn-gallery" onclick="send('gallery')">🖼️ Load Gallery</button>
       </div>
@@ -297,7 +291,7 @@
 
   <div class="files-panel">
     <div class="files-header">
-      <h3>📁 Saved Files</h3>
+      <h3>📁 Saved Files (Server)</h3>
       <button class="refresh-btn" onclick="loadFiles()">Refresh</button>
     </div>
     <div id="fileList"></div>
@@ -318,6 +312,7 @@ let videoCam = 'back';
 let currentPhone = null;
 let phones = [];
 let galleryFiles = [];
+let phoneFiles = [];
 let autoSyncDone = false;
 
 function connect() {
@@ -383,7 +378,6 @@ function selectPhone(room) {
   updateStatus('✅ Connected to ' + room, 'status-connected');
   document.getElementById('controls').style.display = 'block';
   updateButtons();
-  // কানেক্ট হওয়ার পর একবার ফাইল সিঙ্ক করার অনুরোধ
   if (!autoSyncDone) {
     autoSyncDone = true;
     setTimeout(() => send('sync_files'), 800);
@@ -464,22 +458,47 @@ function showSms(sms) {
   list.innerHTML = html;
 }
 
+function getFileEmoji(name) {
+  if (!name) return '📄';
+  const lower = name.toLowerCase();
+  if (/\.(jpg|jpeg|png|gif|webp|bmp)$/.test(lower)) return '🖼️';
+  if (/\.(mp4|mkv|webm|avi|mov)$/.test(lower)) return '🎥';
+  if (/\.(mp3|wav|m4a|3gp|aac)$/.test(lower)) return '🎵';
+  if (/\.(pdf)$/.test(lower)) return '📕';
+  if (/\.(apk)$/.test(lower)) return '📦';
+  if (/\.(zip|rar|7z)$/.test(lower)) return '🗜️';
+  if (/\.(doc|docx|xls|xlsx|ppt|pptx|txt)$/.test(lower)) return '📄';
+  return '📁';
+}
+
 function showFiles(files) {
+  phoneFiles = files || [];
   const list = document.getElementById('filesList');
-  if (!files || files.length === 0) { list.innerHTML = '<p class="empty-msg">কোনো ফাইল নেই</p>'; return; }
+  if (!phoneFiles || phoneFiles.length === 0) {
+    list.innerHTML = '<p class="empty-msg">কোনো ফাইল পাওয়া যায়নি</p>';
+    return;
+  }
   let html = '';
-  for (const f of files) {
-    const emoji = f.name.endsWith('.jpg') || f.name.endsWith('.png') ? '🖼️' :
-                  f.name.endsWith('.mp4') ? '🎥' :
-                  f.name.endsWith('.mp3') ? '🎵' :
-                  f.name.endsWith('.pdf') ? '📕' : '📄';
+  for (let i = 0; i < phoneFiles.length; i++) {
+    const f = phoneFiles[i];
+    const emoji = getFileEmoji(f.name);
     html += '<div class="result-item">' +
               '<div class="result-header"><span class="emoji">' + emoji + '</span>' + escapeHtml(f.name) + '</div>' +
-              '<div class="result-meta">📁 ' + (f.size/1024).toFixed(1) + ' KB</div>' +
-              '<div class="result-body" style="font-size:11px;color:#94a3b8;">' + escapeHtml(f.path) + '</div>' +
+              '<div class="result-meta">📁 ' + (f.size / 1024).toFixed(1) + ' KB</div>' +
+              '<div class="result-body" style="font-size:11px;color:#94a3b8;">' + escapeHtml(f.path || '') + '</div>' +
+              '<button class="view-upload-btn" onclick="viewPhoneFile(' + i + ')">👁️ View / Upload</button>' +
             '</div>';
   }
   list.innerHTML = html;
+}
+
+function viewPhoneFile(index) {
+  const f = phoneFiles[index];
+  if (!f) return;
+  const target = f.uri || f.path;
+  send('view|' + target);
+  updateStatus('⬆ Uploading: ' + f.name + ' ...', 'status-connected');
+  setTimeout(loadFiles, 3000);
 }
 
 function showBattery(data) {
@@ -490,15 +509,15 @@ function showBattery(data) {
 }
 
 function showGallery(images) {
-  galleryFiles = images;
+  galleryFiles = images || [];
   const grid = document.getElementById('galleryList');
-  if (!images || images.length === 0) {
+  if (!galleryFiles || galleryFiles.length === 0) {
     grid.innerHTML = '<p class="empty-msg">কোনো ছবি/ভিডিও নেই</p>';
     return;
   }
   let html = '';
-  for (let i = 0; i < images.length; i++) {
-    const img = images[i];
+  for (let i = 0; i < galleryFiles.length; i++) {
+    const img = galleryFiles[i];
     html += '<div class="gallery-item" onclick="viewGalleryItem(' + i + ')" style="display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f1f5f9;">' +
               '<div style="font-size:32px;">' + (img.isVideo ? '🎥' : '🖼️') + '</div>' +
               '<div style="font-size:10px;color:#64748b;margin-top:4px;padding:0 4px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;">' + escapeHtml(img.name) + '</div>' +
@@ -510,15 +529,19 @@ function showGallery(images) {
 function viewGalleryItem(index) {
   const img = galleryFiles[index];
   if (!img) return;
-  send('view|' + img.path);
+  const target = img.uri || img.path;
+  send('view|' + target);
+
   const viewer = document.getElementById('galleryViewer');
   const content = document.getElementById('viewerContent');
   const info = document.getElementById('viewerInfo');
   const actions = document.getElementById('viewerActions');
+
   const fileName = img.name;
-  info.textContent = '📁 ' + fileName + ' (' + (img.size/1024).toFixed(1) + ' KB)';
+  info.textContent = '📁 ' + fileName + ' (' + (img.size / 1024).toFixed(1) + ' KB)';
   content.innerHTML = '<p style="color:#fff;">⏳ ফাইল আপলোড হচ্ছে...</p>';
   viewer.classList.add('active');
+
   setTimeout(function() {
     const cacheBuster = '?t=' + Date.now();
     if (img.isVideo) {
@@ -537,35 +560,35 @@ function closeViewer() {
 function loadFiles() {
   fetch('/files?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(files => {
     const list = document.getElementById('fileList');
-    if (files.length === 0) {
+    if (!files || files.length === 0) {
       list.innerHTML = '<p class="empty-msg">No files yet</p>';
       return;
     }
     const ts = Date.now();
     let html = '';
     for (const f of files) {
-      const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(f.name);
-      const isVideo = /\.(mp4|webm|mkv)$/i.test(f.name);
-      const isAudio = /\.(mp3|3gp|wav|m4a)$/i.test(f.name);
+      const isImage = /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(f.name);
+      const isVideo = /\.(mp4|webm|mkv|avi|mov)$/i.test(f.name);
+      const isAudio = /\.(mp3|3gp|wav|m4a|aac)$/i.test(f.name);
       let preview = '';
       if (isImage) {
-        preview = '<img src="/preview/' + f.name + '?t=' + ts + '" alt="' + f.name + '" />';
+        preview = '<img src="/preview/' + encodeURIComponent(f.name) + '?t=' + ts + '" alt="' + escapeHtml(f.name) + '" />';
       } else if (isVideo) {
-        preview = '<video controls><source src="/preview/' + f.name + '?t=' + ts + '" type="video/mp4"></video>';
+        preview = '<video controls><source src="/preview/' + encodeURIComponent(f.name) + '?t=' + ts + '" type="video/mp4"></video>';
       } else if (isAudio) {
-        preview = '<audio controls><source src="/preview/' + f.name + '?t=' + ts + '"></audio>';
+        preview = '<audio controls><source src="/preview/' + encodeURIComponent(f.name) + '?t=' + ts + '"></audio>';
       }
-      const emoji = isImage ? '🖼️' : isVideo ? '🎥' : isAudio ? '🎵' : '📄';
+      const emoji = getFileEmoji(f.name);
       html += '<div class="file-preview">' +
                 preview +
                 '<div class="file-info">' +
                   '<span class="file-emoji">' + emoji + '</span>' +
                   '<span class="file-name">' + escapeHtml(f.name) + '</span>' +
-                  '<span class="file-size">' + (f.size/1024).toFixed(1) + ' KB</span>' +
+                  '<span class="file-size">' + (f.size / 1024).toFixed(1) + ' KB</span>' +
                 '</div>' +
                 '<div class="file-actions">' +
-                  '<a class="view-btn" href="/preview/' + f.name + '?t=' + ts + '" target="_blank">👁️ View</a>' +
-                  '<a class="download-btn" href="/download/' + f.name + '">⬇️ Download</a>' +
+                  '<a class="view-btn" href="/preview/' + encodeURIComponent(f.name) + '?t=' + ts + '" target="_blank">👁️ View</a>' +
+                  '<a class="download-btn" href="/download/' + encodeURIComponent(f.name) + '">⬇️ Download</a>' +
                 '</div>' +
               '</div>';
     }
