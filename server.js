@@ -121,7 +121,9 @@ app.post('/upload/:filename', (req, res) => {
     } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
 });
 
+// Cache বন্ধ করে ফাইল লিস্ট পাঠানো
 app.get('/files', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     try {
         const files = fs.readdirSync(UPLOAD_DIR).map(f => {
             const stats = fs.statSync(path.join(UPLOAD_DIR, f));
@@ -131,6 +133,7 @@ app.get('/files', (req, res) => {
     } catch (e) { res.json([]); }
 });
 
+// Preview-তে cache বন্ধ
 app.get('/preview/:filename', (req, res) => {
     const filePath = path.join(UPLOAD_DIR, req.params.filename);
     if (!fs.existsSync(filePath)) return res.status(404).send('Not found');
@@ -146,6 +149,7 @@ app.get('/preview/:filename', (req, res) => {
     const mime = mimeTypes[ext] || 'application/octet-stream';
     res.setHeader('Content-Type', mime);
     res.setHeader('Accept-Ranges', 'bytes');
+    res.setHeader('Cache-Control', 'no-store');
     res.sendFile(filePath);
 });
 
