@@ -55,8 +55,6 @@
   .btn-stop:hover { background: #dc2626; }
   .btn-audio { background: #f59e0b; }
   .btn-audio:hover { background: #d97706; }
-  .btn-screen { background: #8b5cf6; }
-  .btn-screen:hover { background: #7c3aed; }
   .btn-cam { background: #ffffff; color: #475569; border: 1.5px solid #dbe3ee; }
   .btn-cam:hover { background: #f1f5f9; border-color: #cbd5e1; }
   .btn-cam-active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
@@ -156,13 +154,6 @@
         <button class="btn btn-stop" onclick="send('audio_stop')">⏹ Stop</button>
       </div>
     </div>
-
-    <div class="panel">
-      <h3>🖥️ Screen Capture</h3>
-      <div class="btn-row">
-        <button class="btn btn-screen" onclick="send('screenshot')">📸 Take Screenshot</button>
-      </div>
-    </div>
   </div>
 
   <div class="files-panel">
@@ -258,9 +249,7 @@ function loadFiles() {
     if (files.length === 0) { list.innerHTML = '<p class="empty-msg">No files yet</p>'; return; }
     let html = '';
     for (const f of files) {
-      let emoji = '🎤';
-      if (f.name.endsWith('.jpg')) emoji = f.name.startsWith('SCREEN') ? '🖥️' : '📸';
-      else if (f.name.endsWith('.mp4')) emoji = '🎥';
+      const emoji = f.name.endsWith('.jpg') ? '📸' : f.name.endsWith('.mp4') ? '🎥' : '🎤';
       html += '<div class="file-item"><div class="file-info"><span class="file-emoji">' + emoji + '</span><span class="file-name">' + f.name + '</span><span class="file-size">' + (f.size/1024).toFixed(1) + ' KB</span></div><a href="/download/' + f.name + '">Download</a></div>';
     }
     list.innerHTML = html;
