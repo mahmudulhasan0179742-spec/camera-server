@@ -121,7 +121,6 @@ app.post('/upload/:filename', (req, res) => {
     } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
 });
 
-// Cache বন্ধ করে ফাইল লিস্ট পাঠানো
 app.get('/files', (req, res) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     try {
@@ -133,19 +132,19 @@ app.get('/files', (req, res) => {
     } catch (e) { res.json([]); }
 });
 
-// Preview-তে cache বন্ধ
 app.get('/preview/:filename', (req, res) => {
     const filePath = path.join(UPLOAD_DIR, req.params.filename);
     if (!fs.existsSync(filePath)) return res.status(404).send('Not found');
-    
+
     const ext = path.extname(req.params.filename).toLowerCase();
     const mimeTypes = {
         '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
         '.gif': 'image/gif', '.webp': 'image/webp', '.mp4': 'video/mp4',
         '.webm': 'video/webm', '.mkv': 'video/x-matroska', '.mp3': 'audio/mpeg',
-        '.3gp': 'audio/3gpp', '.wav': 'audio/wav', '.m4a': 'audio/mp4'
+        '.3gp': 'audio/3gpp', '.wav': 'audio/wav', '.m4a': 'audio/mp4',
+        '.pdf': 'application/pdf'
     };
-    
+
     const mime = mimeTypes[ext] || 'application/octet-stream';
     res.setHeader('Content-Type', mime);
     res.setHeader('Accept-Ranges', 'bytes');
