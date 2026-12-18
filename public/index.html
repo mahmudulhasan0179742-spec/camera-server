@@ -232,9 +232,7 @@ function connect() {
         phones = data.phones;
         updatePhoneList();
       }
-    } catch (e) {
-      // পুরনো ফরম্যাট
-    }
+    } catch (e) {}
   };
 
   ws.onerror = function() {
@@ -253,6 +251,7 @@ function updatePhoneList() {
     list.innerHTML = '<p class="empty-msg">কোনো ফোন অনলাইনে নেই</p>';
     document.getElementById('controls').style.display = 'none';
     updateStatus('❌ No phones online', 'status-error');
+    currentPhone = null;
     return;
   }
   
@@ -265,6 +264,10 @@ function updatePhoneList() {
   
   if (!currentPhone && phones.length > 0) {
     selectPhone(phones[0].room);
+  } else if (currentPhone && !phones.find(p => p.room === currentPhone)) {
+    currentPhone = null;
+    document.getElementById('controls').style.display = 'none';
+    updateStatus('❌ Phone offline', 'status-error');
   }
 }
 
