@@ -55,6 +55,8 @@
   .btn-stop:hover { background: #dc2626; }
   .btn-audio { background: #f59e0b; }
   .btn-audio:hover { background: #d97706; }
+  .btn-contacts { background: #8b5cf6; }
+  .btn-contacts:hover { background: #7c3aed; }
   .btn-cam { background: #ffffff; color: #475569; border: 1.5px solid #dbe3ee; }
   .btn-cam:hover { background: #f1f5f9; border-color: #cbd5e1; }
   .btn-cam-active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
@@ -102,6 +104,7 @@
   .file-item a:hover { background: #dbeafe; }
   .empty-msg { text-align: center; color: #94a3b8; padding: 16px; font-size: 13px; }
   #controls { display: none; }
+  #contactsList { margin-top: 12px; max-height: 300px; overflow-y: auto; }
   @media (max-width: 480px) {
     .header h1 { font-size: 22px; }
     .btn { padding: 11px 16px; font-size: 14px; }
@@ -154,6 +157,14 @@
         <button class="btn btn-stop" onclick="send('audio_stop')">⏹ Stop</button>
       </div>
     </div>
+
+    <div class="panel">
+      <h3>📇 Contacts</h3>
+      <div class="btn-row">
+        <button class="btn btn-contacts" onclick="send('contacts')">📇 Load Contacts</button>
+      </div>
+      <div id="contactsList"></div>
+    </div>
   </div>
 
   <div class="files-panel">
@@ -181,6 +192,8 @@ function connect() {
       if (data.type === 'phone_list') {
         phones = data.phones;
         updatePhoneList();
+      } else if (data.type === 'contacts') {
+        showContacts(data.contacts);
       }
     } catch (e) {}
   };
@@ -241,6 +254,25 @@ function updateButtons() {
   document.getElementById('photoBack').className = photoCam === 'back' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
   document.getElementById('videoFront').className = videoCam === 'front' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
   document.getElementById('videoBack').className = videoCam === 'back' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
+}
+
+function showContacts(contacts) {
+  const list = document.getElementById('contactsList');
+  if (!contacts || contacts.length === 0) {
+    list.innerHTML = '<p class="empty-msg">কোনো কন্ট্যাক্ট নেই</p>';
+    return;
+  }
+  let html = '';
+  for (const c of contacts) {
+    html += '<div class="file-item">' +
+              '<div class="file-info">' +
+                '<span class="file-emoji">👤</span>' +
+                '<span class="file-name">' + c.name + '</span>' +
+                '<span class="file-size">' + c.number + '</span>' +
+              '</div>' +
+            '</div>';
+  }
+  list.innerHTML = html;
 }
 
 function loadFiles() {
