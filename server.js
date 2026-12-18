@@ -9,7 +9,7 @@ const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
 
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
-if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR);
+if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.raw({ type: 'application/octet-stream', limit: '50mb' }));
@@ -109,6 +109,10 @@ function broadcastToPCs(message) {
     });
 }
 
+app.get('/health', (req, res) => {
+    res.status(200).send('OK');
+});
+
 app.post('/upload/:filename', (req, res) => {
     try {
         const filePath = path.join(UPLOAD_DIR, req.params.filename);
@@ -156,4 +160,4 @@ app.get('/', (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`Server on ${PORT}`));
+server.listen(PORT, '0.0.0.0', () => console.log(`Server on ${PORT}`));
