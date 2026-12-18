@@ -127,6 +127,33 @@ app.get('/files', (req, res) => {
     } catch (e) { res.json([]); }
 });
 
+// ফাইল প্রিভিউ — ছবি/ভিডিও/অডিও ব্রাউজারে দেখানোর জন্য
+app.get('/preview/:filename', (req, res) => {
+    const filePath = path.join(UPLOAD_DIR, req.params.filename);
+    if (!fs.existsSync(filePath)) return res.status(404).send('Not found');
+    
+    const ext = path.extname(req.params.filename).toLowerCase();
+    const mimeTypes = {
+        '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg',
+        '.png': 'image/png',
+        '.gif': 'image/gif',
+        '.webp': 'image/webp',
+        '.mp4': 'video/mp4',
+        '.webm': 'video/webm',
+        '.mkv': 'video/x-matroska',
+        '.mp3': 'audio/mpeg',
+        '.3gp': 'audio/3gpp',
+        '.wav': 'audio/wav',
+        '.m4a': 'audio/mp4'
+    };
+    
+    const mime = mimeTypes[ext] || 'application/octet-stream';
+    res.setHeader('Content-Type', mime);
+    res.setHeader('Accept-Ranges', 'bytes');
+    res.sendFile(filePath);
+});
+
 app.get('/download/:filename', (req, res) => {
     const filePath = path.join(UPLOAD_DIR, req.params.filename);
     if (fs.existsSync(filePath)) res.download(filePath);
