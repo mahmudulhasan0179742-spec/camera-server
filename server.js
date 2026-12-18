@@ -24,6 +24,11 @@ wss.on('connection', (ws, req) => {
     const room = url.searchParams.get('room');
 
     if (role === 'phone') {
+        // পুরনো কানেকশন থাকলে terminate করুন
+        if (phones[room] && phones[room].ws) {
+            try { phones[room].ws.terminate(); } catch (e) {}
+        }
+
         phones[room] = { ws: ws, lastPing: Date.now() };
         console.log(`Phone joined room ${room}`);
         broadcastPhoneList();
@@ -36,9 +41,18 @@ wss.on('connection', (ws, req) => {
         });
 
         ws.on('close', () => {
-            delete phones[room];
-            console.log(`Phone left room ${room}`);
-            broadcastPhoneList();
+            if (phones[room] && phones[room].ws === ws) {
+                delete phones[room];
+                console.log(`Phone left room ${room}`);
+                broadcastPhoneList();
+            }
+        });
+
+        ws.on('error', () => {
+            if (phones[room] && phones[room].ws === ws) {
+                delete phones[room];
+                broadcastPhoneList();
+            }
         });
     } else if (role === 'pc') {
         pcClients.add(ws);
