@@ -14,70 +14,36 @@
     padding: 24px 16px;
     color: #1e293b;
   }
-  .container { max-width: 560px; margin: 0 auto; }
+  .container { max-width: 600px; margin: 0 auto; }
   .header { text-align: center; margin-bottom: 28px; }
   .header h1 { font-size: 26px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
   .header p { font-size: 14px; color: #64748b; }
-
   #status {
-    text-align: center;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 12px 16px;
-    border-radius: 12px;
-    margin-bottom: 16px;
-    background: #ffffff;
-    color: #64748b;
-    border: 1px solid #e8edf5;
+    text-align: center; font-size: 14px; font-weight: 600;
+    padding: 12px 16px; border-radius: 12px; margin-bottom: 16px;
+    background: #ffffff; color: #64748b; border: 1px solid #e8edf5;
   }
   .status-connected { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
   .status-error { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
-
   .phone-selector {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 16px;
+    background: #ffffff; border-radius: 16px; padding: 18px; margin-bottom: 16px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(15,23,42,0.04);
     border: 1px solid #e8edf5;
   }
-  .phone-selector h3 {
-    font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #334155;
-  }
+  .phone-selector h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #334155; }
   .phone-btn {
-    padding: 10px 18px;
-    font-size: 14px;
-    font-weight: 600;
-    border: 1.5px solid #dbe3ee;
-    border-radius: 10px;
-    cursor: pointer;
-    background: #f8fafc;
-    color: #475569;
-    margin: 4px;
-    font-family: inherit;
-    transition: all 0.15s;
+    padding: 10px 18px; font-size: 14px; font-weight: 600;
+    border: 1.5px solid #dbe3ee; border-radius: 10px; cursor: pointer;
+    background: #f8fafc; color: #475569; margin: 4px;
+    font-family: inherit; transition: all 0.15s;
   }
   .phone-btn:hover { background: #f1f5f9; }
-  .phone-btn-active {
-    background: #2563eb;
-    color: #fff;
-    border-color: #2563eb;
-  }
-
+  .phone-btn-active { background: #2563eb; color: #fff; border-color: #2563eb; }
   .btn {
-    padding: 12px 22px;
-    font-size: 15px;
-    font-weight: 600;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.15s;
-    color: #fff;
-    font-family: inherit;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+    padding: 12px 22px; font-size: 15px; font-weight: 600;
+    border: none; border-radius: 10px; cursor: pointer;
+    transition: all 0.15s; color: #fff; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
   .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
   .btn:active { transform: translateY(0); }
@@ -89,16 +55,26 @@
   .btn-stop:hover { background: #dc2626; }
   .btn-audio { background: #f59e0b; }
   .btn-audio:hover { background: #d97706; }
+  .btn-contacts { background: #8b5cf6; }
+  .btn-contacts:hover { background: #7c3aed; }
+  .btn-calls { background: #06b6d4; }
+  .btn-calls:hover { background: #0891b2; }
+  .btn-sms { background: #ec4899; }
+  .btn-sms:hover { background: #db2777; }
+  .btn-files { background: #6366f1; }
+  .btn-files:hover { background: #4f46e5; }
+  .btn-battery { background: #84cc16; }
+  .btn-battery:hover { background: #65a30d; }
+  .btn-gallery { background: #f97316; }
+  .btn-gallery:hover { background: #ea580c; }
+  .btn-sync { background: #0ea5e9; }
+  .btn-sync:hover { background: #0284c7; }
   .btn-cam { background: #ffffff; color: #475569; border: 1.5px solid #dbe3ee; }
   .btn-cam:hover { background: #f1f5f9; border-color: #cbd5e1; }
   .btn-cam-active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
   .btn-cam-active:hover { background: #1d4ed8; }
-
   .panel {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 12px;
+    background: #ffffff; border-radius: 16px; padding: 18px; margin-bottom: 12px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(15,23,42,0.04);
     border: 1px solid #e8edf5;
   }
@@ -107,11 +83,8 @@
   .camera-select .btn { flex: 1; }
   .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn-row .btn { flex: 1; min-width: 110px; }
-
   .files-panel {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 18px;
+    background: #ffffff; border-radius: 16px; padding: 18px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(15,23,42,0.04);
     border: 1px solid #e8edf5;
   }
@@ -123,7 +96,6 @@
     font-weight: 500; font-family: inherit; transition: all 0.15s;
   }
   .refresh-btn:hover { background: #f1f5f9; }
-
   .file-item {
     background: #f8fafc; border: 1px solid #e8edf5; padding: 10px 14px;
     margin: 6px 0; border-radius: 10px; display: flex;
@@ -131,7 +103,7 @@
     transition: all 0.15s;
   }
   .file-item:hover { background: #f1f5f9; border-color: #cbd5e1; }
-  .file-info { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .file-info { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
   .file-emoji { font-size: 18px; flex-shrink: 0; }
   .file-name { font-weight: 500; color: #334155; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .file-size { font-size: 11px; color: #94a3b8; flex-shrink: 0; }
@@ -144,16 +116,85 @@
   .file-item a:hover { background: #dbeafe; }
   .empty-msg { text-align: center; color: #94a3b8; padding: 16px; font-size: 13px; }
   #controls { display: none; }
+  .result-list { margin-top: 12px; max-height: 450px; overflow-y: auto; }
+  .result-item {
+    background: #f8fafc; border: 1px solid #e8edf5; padding: 12px 14px;
+    margin: 6px 0; border-radius: 10px; transition: all 0.15s;
+  }
+  .result-item:hover { background: #f1f5f9; border-color: #cbd5e1; }
+  .result-header { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #334155; margin-bottom: 4px; word-break: break-all; }
+  .result-header .emoji { font-size: 18px; flex-shrink: 0; }
+  .result-meta { font-size: 12px; color: #64748b; margin-left: 26px; }
+  .result-body {
+    font-size: 13px; color: #475569; margin-top: 6px; margin-left: 26px;
+    line-height: 1.5; word-wrap: break-word; white-space: pre-wrap;
+  }
+  .file-preview {
+    background: #ffffff; border: 1px solid #e8edf5; border-radius: 12px;
+    padding: 10px; margin: 8px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .file-preview img { width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px; display: block; }
+  .file-preview video { width: 100%; max-height: 250px; border-radius: 8px; display: block; }
+  .file-preview audio { width: 100%; display: block; }
+  .file-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .file-actions a {
+    flex: 1; text-align: center; text-decoration: none;
+    padding: 8px 12px; border-radius: 8px; font-size: 13px;
+    font-weight: 600; transition: all 0.15s;
+  }
+  .file-actions .view-btn { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+  .file-actions .view-btn:hover { background: #dbeafe; }
+  .file-actions .download-btn { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .file-actions .download-btn:hover { background: #d1fae5; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-top: 12px;
+  }
+  .gallery-item {
+    position: relative; cursor: pointer; border-radius: 8px;
+    overflow: hidden; aspect-ratio: 1;
+    border: 2px solid #e8edf5; transition: all 0.15s;
+    background: #f1f5f9;
+  }
+  .gallery-item:hover { border-color: #2563eb; transform: scale(1.03); }
+  .gallery-viewer {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.9); z-index: 1000;
+    display: none; align-items: center; justify-content: center;
+    flex-direction: column; padding: 20px;
+  }
+  .gallery-viewer.active { display: flex; }
+  .gallery-viewer img { max-width: 100%; max-height: 80vh; border-radius: 8px; }
+  .gallery-viewer video { max-width: 100%; max-height: 80vh; border-radius: 8px; }
+  .gallery-viewer .close-btn {
+    position: absolute; top: 20px; right: 20px;
+    background: #ef4444; color: #fff; border: none;
+    width: 40px; height: 40px; border-radius: 50%;
+    font-size: 20px; cursor: pointer;
+  }
+  .gallery-viewer .info { color: #fff; margin-top: 12px; font-size: 14px; text-align: center; }
+  .gallery-viewer .actions { margin-top: 12px; display: flex; gap: 8px; }
+  .gallery-viewer .actions a {
+    color: #fff; text-decoration: none; padding: 8px 16px;
+    background: #2563eb; border-radius: 8px; font-size: 14px;
+  }
+  .view-upload-btn {
+    margin-top: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600;
+    background: #6366f1; color: #fff; border: none; border-radius: 8px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .view-upload-btn:hover { background: #4f46e5; }
   @media (max-width: 480px) {
     .header h1 { font-size: 22px; }
     .btn { padding: 11px 16px; font-size: 14px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
 <body>
 
 <div class="container">
-
   <div class="header">
     <h1>📱 Camera Remote</h1>
     <p>Multi-Phone Control</p>
@@ -167,6 +208,15 @@
   </div>
 
   <div id="controls">
+
+    <!-- Camera Power Control -->
+    <div class="panel">
+      <h3>📷 Camera Power (Standby)</h3>
+      <div class="btn-row">
+        <button class="btn btn-video" onclick="send('camera_on')">📷 Camera ON</button>
+        <button class="btn btn-stop" onclick="send('camera_off')">⏹ Camera OFF</button>
+      </div>
+    </div>
 
     <div class="panel">
       <h3>📸 Photo Camera</h3>
@@ -199,16 +249,70 @@
       </div>
     </div>
 
+    <div class="panel">
+      <h3>📇 Contacts</h3>
+      <div class="btn-row">
+        <button class="btn btn-contacts" onclick="send('contacts')">📇 Load Contacts</button>
+      </div>
+      <div id="contactsList" class="result-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>📞 Call History</h3>
+      <div class="btn-row">
+        <button class="btn btn-calls" onclick="send('call_history')">📞 Load Calls</button>
+      </div>
+      <div id="callsList" class="result-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>💬 SMS</h3>
+      <div class="btn-row">
+        <button class="btn btn-sms" onclick="send('sms')">💬 Load SMS</button>
+      </div>
+      <div id="smsList" class="result-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>📁 All Phone Files</h3>
+      <div class="btn-row">
+        <button class="btn btn-files" onclick="send('file_list')">📁 Load All Files</button>
+        <button class="btn btn-sync" onclick="send('sync_files')">🔄 Sync Saved</button>
+      </div>
+      <div id="filesList" class="result-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>🖼️ Gallery (Photos & Videos)</h3>
+      <div class="btn-row">
+        <button class="btn btn-gallery" onclick="send('gallery')">🖼️ Load Gallery</button>
+      </div>
+      <div id="galleryList" class="gallery-grid"></div>
+    </div>
+
+    <div class="panel">
+      <h3>🔋 Battery</h3>
+      <div class="btn-row">
+        <button class="btn btn-battery" onclick="send('battery')">🔋 Check Battery</button>
+      </div>
+      <div id="batteryInfo" style="margin-top:12px; text-align:center; font-size:18px; font-weight:600;"></div>
+    </div>
   </div>
 
   <div class="files-panel">
     <div class="files-header">
-      <h3>📁 Saved Files</h3>
+      <h3>📁 Saved Files (Server)</h3>
       <button class="refresh-btn" onclick="loadFiles()">Refresh</button>
     </div>
     <div id="fileList"></div>
   </div>
+</div>
 
+<div class="gallery-viewer" id="galleryViewer">
+  <button class="close-btn" onclick="closeViewer()">×</button>
+  <div id="viewerContent"></div>
+  <div class="info" id="viewerInfo"></div>
+  <div class="actions" id="viewerActions"></div>
 </div>
 
 <script>
@@ -217,29 +321,39 @@ let photoCam = 'front';
 let videoCam = 'back';
 let currentPhone = null;
 let phones = [];
+let galleryFiles = [];
+let phoneFiles = [];
+let autoSyncDone = false;
 
 function connect() {
   ws = new WebSocket('wss://' + location.host + '?role=pc&room=all');
-
-  ws.onopen = function() {
+  ws.onopen = () => {
     updateStatus('🔗 Connected to server', 'status-connected');
+    autoSyncDone = false;
   };
-
-  ws.onmessage = function(event) {
+  ws.onmessage = (event) => {
     try {
       const data = JSON.parse(event.data);
       if (data.type === 'phone_list') {
         phones = data.phones;
         updatePhoneList();
+      } else if (data.type === 'contacts') {
+        showContacts(data.contacts);
+      } else if (data.type === 'call_history') {
+        showCalls(data.calls);
+      } else if (data.type === 'sms') {
+        showSms(data.sms);
+      } else if (data.type === 'file_list') {
+        showFiles(data.files);
+      } else if (data.type === 'battery') {
+        showBattery(data);
+      } else if (data.type === 'gallery') {
+        showGallery(data.images);
       }
     } catch (e) {}
   };
-
-  ws.onerror = function() {
-    updateStatus('❌ Server error', 'status-error');
-  };
-
-  ws.onclose = function() {
+  ws.onerror = () => updateStatus('❌ Server error', 'status-error');
+  ws.onclose = () => {
     updateStatus('❌ Disconnected', 'status-error');
     setTimeout(connect, 3000);
   };
@@ -254,17 +368,14 @@ function updatePhoneList() {
     currentPhone = null;
     return;
   }
-  
   let html = '';
   for (const p of phones) {
     const active = currentPhone === p.room ? 'phone-btn-active' : '';
     html += '<button class="phone-btn ' + active + '" onclick="selectPhone(\'' + p.room + '\')">📱 ' + p.room + '</button>';
   }
   list.innerHTML = html;
-  
-  if (!currentPhone && phones.length > 0) {
-    selectPhone(phones[0].room);
-  } else if (currentPhone && !phones.find(p => p.room === currentPhone)) {
+  if (!currentPhone) selectPhone(phones[0].room);
+  else if (!phones.find(p => p.room === currentPhone)) {
     currentPhone = null;
     document.getElementById('controls').style.display = 'none';
     updateStatus('❌ Phone offline', 'status-error');
@@ -277,6 +388,10 @@ function selectPhone(room) {
   updateStatus('✅ Connected to ' + room, 'status-connected');
   document.getElementById('controls').style.display = 'block';
   updateButtons();
+  if (!autoSyncDone) {
+    autoSyncDone = true;
+    setTimeout(() => send('sync_files'), 800);
+  }
 }
 
 function updateStatus(text, className) {
@@ -290,17 +405,8 @@ function send(cmd) {
   ws.send(JSON.stringify({ cmd: cmd, room: currentPhone }));
 }
 
-function setPhotoCam(cam) {
-  photoCam = cam;
-  send('photo_cam_' + cam);
-  updateButtons();
-}
-
-function setVideoCam(cam) {
-  videoCam = cam;
-  send('video_cam_' + cam);
-  updateButtons();
-}
+function setPhotoCam(cam) { photoCam = cam; send('photo_cam_' + cam); updateButtons(); }
+function setVideoCam(cam) { videoCam = cam; send('video_cam_' + cam); updateButtons(); }
 
 function updateButtons() {
   document.getElementById('photoFront').className = photoCam === 'front' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
@@ -309,26 +415,202 @@ function updateButtons() {
   document.getElementById('videoBack').className = videoCam === 'back' ? 'btn btn-cam btn-cam-active' : 'btn btn-cam';
 }
 
+function escapeHtml(text) {
+  if (!text) return '';
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function showContacts(contacts) {
+  const list = document.getElementById('contactsList');
+  if (!contacts || contacts.length === 0) { list.innerHTML = '<p class="empty-msg">কোনো কন্ট্যাক্ট নেই</p>'; return; }
+  let html = '';
+  for (const c of contacts) {
+    html += '<div class="result-item">' +
+              '<div class="result-header"><span class="emoji">👤</span>' + escapeHtml(c.name) + '</div>' +
+              '<div class="result-meta">📞 ' + escapeHtml(c.number) + '</div>' +
+            '</div>';
+  }
+  list.innerHTML = html;
+}
+
+function showCalls(calls) {
+  const list = document.getElementById('callsList');
+  if (!calls || calls.length === 0) { list.innerHTML = '<p class="empty-msg">কোনো কল নেই</p>'; return; }
+  let html = '';
+  for (const c of calls) {
+    const emoji = c.type === 'Incoming' ? '📥' : c.type === 'Outgoing' ? '📤' : '❌';
+    const name = c.name && c.name !== 'Unknown' ? c.name : c.number;
+    html += '<div class="result-item">' +
+              '<div class="result-header"><span class="emoji">' + emoji + '</span>' + escapeHtml(name) + '</div>' +
+              '<div class="result-meta">📞 ' + escapeHtml(c.number) + ' • ' + c.type + ' • ' + c.date + '</div>' +
+              '<div class="result-body">⏱ ' + c.duration + ' সেকেন্ড</div>' +
+            '</div>';
+  }
+  list.innerHTML = html;
+}
+
+function showSms(sms) {
+  const list = document.getElementById('smsList');
+  if (!sms || sms.length === 0) { list.innerHTML = '<p class="empty-msg">কোনো SMS নেই</p>'; return; }
+  let html = '';
+  for (const s of sms) {
+    html += '<div class="result-item">' +
+              '<div class="result-header"><span class="emoji">💬</span>' + escapeHtml(s.address) + '</div>' +
+              '<div class="result-meta">🕐 ' + s.date + ' • ' + s.type + '</div>' +
+              '<div class="result-body">' + escapeHtml(s.body) + '</div>' +
+            '</div>';
+  }
+  list.innerHTML = html;
+}
+
+function getFileEmoji(name) {
+  if (!name) return '📄';
+  const lower = name.toLowerCase();
+  if (/\.(jpg|jpeg|png|gif|webp|bmp)$/.test(lower)) return '🖼️';
+  if (/\.(mp4|mkv|webm|avi|mov)$/.test(lower)) return '🎥';
+  if (/\.(mp3|wav|m4a|3gp|aac)$/.test(lower)) return '🎵';
+  if (/\.(pdf)$/.test(lower)) return '📕';
+  if (/\.(apk)$/.test(lower)) return '📦';
+  if (/\.(zip|rar|7z)$/.test(lower)) return '🗜️';
+  if (/\.(doc|docx|xls|xlsx|ppt|pptx|txt)$/.test(lower)) return '📄';
+  return '📁';
+}
+
+function showFiles(files) {
+  phoneFiles = files || [];
+  const list = document.getElementById('filesList');
+  if (!phoneFiles || phoneFiles.length === 0) {
+    list.innerHTML = '<p class="empty-msg">কোনো ফাইল পাওয়া যায়নি</p>';
+    return;
+  }
+  let html = '';
+  for (let i = 0; i < phoneFiles.length; i++) {
+    const f = phoneFiles[i];
+    const emoji = getFileEmoji(f.name);
+    html += '<div class="result-item">' +
+              '<div class="result-header"><span class="emoji">' + emoji + '</span>' + escapeHtml(f.name) + '</div>' +
+              '<div class="result-meta">📁 ' + (f.size / 1024).toFixed(1) + ' KB</div>' +
+              '<div class="result-body" style="font-size:11px;color:#94a3b8;">' + escapeHtml(f.path || '') + '</div>' +
+              '<button class="view-upload-btn" onclick="viewPhoneFile(' + i + ')">👁️ View / Upload</button>' +
+            '</div>';
+  }
+  list.innerHTML = html;
+}
+
+function viewPhoneFile(index) {
+  const f = phoneFiles[index];
+  if (!f) return;
+  const target = f.uri || f.path;
+  send('view|' + target);
+  updateStatus('⬆ Uploading: ' + f.name + ' ...', 'status-connected');
+  setTimeout(loadFiles, 3000);
+}
+
+function showBattery(data) {
+  document.getElementById('batteryInfo').innerHTML =
+    '🔋 ' + data.level + '% — ' + data.status +
+    '<br><span style="font-size:14px;color:#64748b;">' +
+    (data.level > 20 ? '✅ ব্যাটারি ভালো' : '⚠️ ব্যাটারি কম') + '</span>';
+}
+
+function showGallery(images) {
+  galleryFiles = images || [];
+  const grid = document.getElementById('galleryList');
+  if (!galleryFiles || galleryFiles.length === 0) {
+    grid.innerHTML = '<p class="empty-msg">কোনো ছবি/ভিডিও নেই</p>';
+    return;
+  }
+  let html = '';
+  for (let i = 0; i < galleryFiles.length; i++) {
+    const img = galleryFiles[i];
+    html += '<div class="gallery-item" onclick="viewGalleryItem(' + i + ')" style="display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f1f5f9;">' +
+              '<div style="font-size:32px;">' + (img.isVideo ? '🎥' : '🖼️') + '</div>' +
+              '<div style="font-size:10px;color:#64748b;margin-top:4px;padding:0 4px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;">' + escapeHtml(img.name) + '</div>' +
+            '</div>';
+  }
+  grid.innerHTML = html;
+}
+
+function viewGalleryItem(index) {
+  const img = galleryFiles[index];
+  if (!img) return;
+  const target = img.uri || img.path;
+  send('view|' + target);
+
+  const viewer = document.getElementById('galleryViewer');
+  const content = document.getElementById('viewerContent');
+  const info = document.getElementById('viewerInfo');
+  const actions = document.getElementById('viewerActions');
+
+  const fileName = img.name;
+  info.textContent = '📁 ' + fileName + ' (' + (img.size / 1024).toFixed(1) + ' KB)';
+  content.innerHTML = '<p style="color:#fff;">⏳ ফাইল আপলোড হচ্ছে...</p>';
+  viewer.classList.add('active');
+
+  setTimeout(function() {
+    const cacheBuster = '?t=' + Date.now();
+    if (img.isVideo) {
+      content.innerHTML = '<video controls autoplay><source src="/preview/' + encodeURIComponent(fileName) + cacheBuster + '" type="video/mp4"></video>';
+    } else {
+      content.innerHTML = '<img src="/preview/' + encodeURIComponent(fileName) + cacheBuster + '" alt="' + escapeHtml(fileName) + '" />';
+    }
+    actions.innerHTML = '<a href="/download/' + encodeURIComponent(fileName) + '">⬇️ Download</a>';
+  }, 3000);
+}
+
+function closeViewer() {
+  document.getElementById('galleryViewer').classList.remove('active');
+}
+
 function loadFiles() {
-  fetch('/files').then(function(r) { return r.json(); }).then(function(files) {
-    var list = document.getElementById('fileList');
-    if (files.length === 0) { list.innerHTML = '<p class="empty-msg">No files yet</p>'; return; }
-    var html = '';
-    for (var i = 0; i < files.length; i++) {
-      var f = files[i];
-      var emoji = f.name.endsWith('.jpg') ? '📸' : f.name.endsWith('.mp4') ? '🎥' : '🎤';
-      html += '<div class="file-item"><div class="file-info"><span class="file-emoji">' + emoji + '</span><span class="file-name">' + f.name + '</span><span class="file-size">' + (f.size/1024).toFixed(1) + ' KB</span></div><a href="/download/' + f.name + '">Download</a></div>';
+  fetch('/files?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(files => {
+    const list = document.getElementById('fileList');
+    if (!files || files.length === 0) {
+      list.innerHTML = '<p class="empty-msg">No files yet</p>';
+      return;
+    }
+    const ts = Date.now();
+    let html = '';
+    for (const f of files) {
+      const isImage = /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(f.name);
+      const isVideo = /\.(mp4|webm|mkv|avi|mov)$/i.test(f.name);
+      const isAudio = /\.(mp3|3gp|wav|m4a|aac)$/i.test(f.name);
+      let preview = '';
+      if (isImage) {
+        preview = '<img src="/preview/' + encodeURIComponent(f.name) + '?t=' + ts + '" alt="' + escapeHtml(f.name) + '" />';
+      } else if (isVideo) {
+        preview = '<video controls><source src="/preview/' + encodeURIComponent(f.name) + '?t=' + ts + '" type="video/mp4"></video>';
+      } else if (isAudio) {
+        preview = '<audio controls><source src="/preview/' + encodeURIComponent(f.name) + '?t=' + ts + '"></audio>';
+      }
+      const emoji = getFileEmoji(f.name);
+      html += '<div class="file-preview">' +
+                preview +
+                '<div class="file-info">' +
+                  '<span class="file-emoji">' + emoji + '</span>' +
+                  '<span class="file-name">' + escapeHtml(f.name) + '</span>' +
+                  '<span class="file-size">' + (f.size / 1024).toFixed(1) + ' KB</span>' +
+                '</div>' +
+                '<div class="file-actions">' +
+                  '<a class="view-btn" href="/preview/' + encodeURIComponent(f.name) + '?t=' + ts + '" target="_blank">👁️ View</a>' +
+                  '<a class="download-btn" href="/download/' + encodeURIComponent(f.name) + '">⬇️ Download</a>' +
+                '</div>' +
+              '</div>';
     }
     list.innerHTML = html;
-  }).catch(function() {
+  }).catch(() => {
     document.getElementById('fileList').innerHTML = '<p class="empty-msg">Failed to load files</p>';
   });
 }
 
 connect();
 loadFiles();
-setInterval(loadFiles, 10000);
+setInterval(loadFiles, 5000);
 </script>
-
 </body>
 </html>
