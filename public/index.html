@@ -208,6 +208,16 @@
   </div>
 
   <div id="controls">
+
+    <!-- Camera Power Control -->
+    <div class="panel">
+      <h3>📷 Camera Power (Standby)</h3>
+      <div class="btn-row">
+        <button class="btn btn-video" onclick="send('camera_on')">📷 Camera ON</button>
+        <button class="btn btn-stop" onclick="send('camera_off')">⏹ Camera OFF</button>
+      </div>
+    </div>
+
     <div class="panel">
       <h3>📸 Photo Camera</h3>
       <div class="camera-select">
@@ -545,11 +555,11 @@ function viewGalleryItem(index) {
   setTimeout(function() {
     const cacheBuster = '?t=' + Date.now();
     if (img.isVideo) {
-      content.innerHTML = '<video controls autoplay><source src="/preview/' + fileName + cacheBuster + '" type="video/mp4"></video>';
+      content.innerHTML = '<video controls autoplay><source src="/preview/' + encodeURIComponent(fileName) + cacheBuster + '" type="video/mp4"></video>';
     } else {
-      content.innerHTML = '<img src="/preview/' + fileName + cacheBuster + '" alt="' + fileName + '" />';
+      content.innerHTML = '<img src="/preview/' + encodeURIComponent(fileName) + cacheBuster + '" alt="' + escapeHtml(fileName) + '" />';
     }
-    actions.innerHTML = '<a href="/download/' + fileName + '">⬇️ Download</a>';
+    actions.innerHTML = '<a href="/download/' + encodeURIComponent(fileName) + '">⬇️ Download</a>';
   }, 3000);
 }
 
