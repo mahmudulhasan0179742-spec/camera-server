@@ -11,8 +11,8 @@ const wss = new WebSocket.Server({ server });
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
-app.use(express.json({ limit: '50mb' }));
-app.use(express.raw({ type: 'application/octet-stream', limit: '50mb' }));
+app.use(express.json({ limit: '100mb' }));
+app.use(express.raw({ type: 'application/octet-stream', limit: '100mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const phones = {};
@@ -72,18 +72,19 @@ wss.on('connection', (ws, req) => {
     }
 });
 
+// Heartbeat timeout 90 সেকেন্ড (বড় ফাইল আপলোডের সময় যেন Offline না দেখায়)
 setInterval(() => {
     const now = Date.now();
     let changed = false;
     for (const room in phones) {
-        if (now - phones[room].lastPing > 30000) {
+        if (now - phones[room].lastPing > 90000) {
             try { phones[room].ws.terminate(); } catch (e) {}
             delete phones[room];
             changed = true;
         }
     }
     if (changed) broadcastPhoneList();
-}, 10000);
+}, 15000);
 
 function sendPhoneList(ws) {
     const list = Object.keys(phones).map(room => ({ room: room, online: true }));
@@ -112,8 +113,10 @@ app.post('/upload/:filename', (req, res) => {
     try {
         const filename = decodeURIComponent(req.params.filename);
         const filePath = path.join(UPLOAD_DIR, filename);
-        fs.writeFileSync(filePath, req.body);
-        res.json({ ok: true, file: filename });
+        fs.writeFile(filePath, req.body, (err) => {
+            if (err) return res.status(500).json({ ok: false, error: err.message });
+            res.json({ ok: true, file: filename });
+        });
     } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
 });
 
