@@ -28,7 +28,6 @@ wss.on('connection', (ws, req) => {
             try { phones[room].ws.terminate(); } catch (e) {}
         }
         phones[room] = { ws: ws, lastPing: Date.now() };
-        console.log(`Phone joined room ${room}`);
         broadcastPhoneList();
 
         ws.on('message', (msg) => {
@@ -43,7 +42,6 @@ wss.on('connection', (ws, req) => {
         ws.on('close', () => {
             if (phones[room] && phones[room].ws === ws) {
                 delete phones[room];
-                console.log(`Phone left room ${room}`);
                 broadcastPhoneList();
             }
         });
@@ -79,7 +77,6 @@ setInterval(() => {
     let changed = false;
     for (const room in phones) {
         if (now - phones[room].lastPing > 30000) {
-            console.log(`Phone ${room} timed out`);
             try { phones[room].ws.terminate(); } catch (e) {}
             delete phones[room];
             changed = true;
@@ -109,15 +106,14 @@ function broadcastToPCs(message) {
     });
 }
 
-app.get('/health', (req, res) => {
-    res.status(200).send('OK');
-});
+app.get('/health', (req, res) => res.status(200).send('OK'));
 
 app.post('/upload/:filename', (req, res) => {
     try {
-        const filePath = path.join(UPLOAD_DIR, req.params.filename);
+        const filename = decodeURIComponent(req.params.filename);
+        const filePath = path.join(UPLOAD_DIR, filename);
         fs.writeFileSync(filePath, req.body);
-        res.json({ ok: true, file: req.params.filename });
+        res.json({ ok: true, file: filename });
     } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
 });
 
@@ -133,27 +129,25 @@ app.get('/files', (req, res) => {
 });
 
 app.get('/preview/:filename', (req, res) => {
-    const filePath = path.join(UPLOAD_DIR, req.params.filename);
+    const filename = decodeURIComponent(req.params.filename);
+    const filePath = path.join(UPLOAD_DIR, filename);
     if (!fs.existsSync(filePath)) return res.status(404).send('Not found');
-
-    const ext = path.extname(req.params.filename).toLowerCase();
+    const ext = path.extname(filename).toLowerCase();
     const mimeTypes = {
         '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
         '.gif': 'image/gif', '.webp': 'image/webp', '.mp4': 'video/mp4',
         '.webm': 'video/webm', '.mkv': 'video/x-matroska', '.mp3': 'audio/mpeg',
-        '.3gp': 'audio/3gpp', '.wav': 'audio/wav', '.m4a': 'audio/mp4',
-        '.pdf': 'application/pdf'
+        '.3gp': 'audio/3gpp', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.pdf': 'application/pdf'
     };
-
-    const mime = mimeTypes[ext] || 'application/octet-stream';
-    res.setHeader('Content-Type', mime);
+    res.setHeader('Content-Type', mimeTypes[ext] || 'application/octet-stream');
     res.setHeader('Accept-Ranges', 'bytes');
     res.setHeader('Cache-Control', 'no-store');
     res.sendFile(filePath);
 });
 
 app.get('/download/:filename', (req, res) => {
-    const filePath = path.join(UPLOAD_DIR, req.params.filename);
+    const filename = decodeURIComponent(req.params.filename);
+    const filePath = path.join(UPLOAD_DIR, filename);
     if (fs.existsSync(filePath)) res.download(filePath);
     else res.status(404).send('Not found');
 });
