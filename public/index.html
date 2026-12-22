@@ -328,7 +328,7 @@ function loadFiles(manual = false) {
     .then(r => r.json())
     .then(files => {
       const sig = (files || []).map(f => f.name + ':' + f.size).join('|');
-      if (!manual && sig === lastFileSignature) return; // পরিবর্তন না হলে DOM রিফ্রেশ করবে না (ফ্লিকার বন্ধ)
+      if (!manual && sig === lastFileSignature) return;
       lastFileSignature = sig;
       const list = document.getElementById('fileList');
       if (!files || files.length === 0) {
