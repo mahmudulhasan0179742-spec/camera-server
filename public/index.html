@@ -54,14 +54,12 @@
   .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
   .gallery-item { cursor: pointer; border-radius: 8px; aspect-ratio: 1; border: 2px solid #e8edf5; background: #f1f5f9; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
   .view-upload-btn { margin-top: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600; background: #6366f1; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
-  #controls { display: none; }
   .empty-msg { text-align: center; color: #94a3b8; padding: 14px; font-size: 13px; }
   .cam-status-card { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; padding: 4px 0; }
   .cam-dot { width: 14px; height: 14px; border-radius: 50%; background: #94a3b8; display: inline-block; transition: 0.2s; }
   .cam-dot.on { background: #10b981; box-shadow: 0 0 10px #10b981; }
   .cam-dot.rec { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation: pulse 1s infinite; }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
-  /* Modal Viewer */
   .modal-viewer { position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 2000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
   .modal-viewer.active { display: flex; }
   .modal-viewer .close-btn { position: absolute; top: 16px; right: 16px; background: #ef4444; color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; }
@@ -87,8 +85,8 @@
     <div id="phoneList"></div>
   </div>
 
-  <div id="controls">
-    <!-- Camera Live Status Card -->
+  <!-- controls কখনো লুকানো হবে না, শুধু ট্রানজিশন এড়াতে opacity পরিবর্তন হবে -->
+  <div id="controls" style="display:block;">
     <div class="panel">
       <h3>📷 Phone Camera Status</h3>
       <div class="cam-status-card">
@@ -100,78 +98,78 @@
     <div class="panel">
       <h3>📷 Camera Power (Standby)</h3>
       <div class="btn-row">
-        <button class="btn btn-video" onclick="send('camera_on')">📷 Camera ON</button>
-        <button class="btn btn-stop" onclick="send('camera_off')">⏹ Camera OFF</button>
+        <button type="button" class="btn btn-video" onclick="send('camera_on')">📷 Camera ON</button>
+        <button type="button" class="btn btn-stop" onclick="send('camera_off')">⏹ Camera OFF</button>
       </div>
     </div>
 
     <div class="panel">
       <h3>📸 Photo Camera</h3>
       <div class="camera-select">
-        <button id="photoFront" class="btn btn-cam btn-cam-active" onclick="setPhotoCam('front')">Front</button>
-        <button id="photoBack" class="btn btn-cam" onclick="setPhotoCam('back')">Back</button>
+        <button type="button" id="photoFront" class="btn btn-cam btn-cam-active" onclick="setPhotoCam('front')">Front</button>
+        <button type="button" id="photoBack" class="btn btn-cam" onclick="setPhotoCam('back')">Back</button>
       </div>
       <div class="btn-row">
-        <button class="btn btn-photo" onclick="send('photo')">📸 Take Photo</button>
+        <button type="button" class="btn btn-photo" onclick="send('photo')">📸 Take Photo</button>
       </div>
     </div>
 
     <div class="panel">
       <h3>🎥 Video Camera</h3>
       <div class="camera-select">
-        <button id="videoFront" class="btn btn-cam" onclick="setVideoCam('front')">Front</button>
-        <button id="videoBack" class="btn btn-cam btn-cam-active" onclick="setVideoCam('back')">Back</button>
+        <button type="button" id="videoFront" class="btn btn-cam" onclick="setVideoCam('front')">Front</button>
+        <button type="button" id="videoBack" class="btn btn-cam btn-cam-active" onclick="setVideoCam('back')">Back</button>
       </div>
       <div class="btn-row">
-        <button class="btn btn-video" onclick="send('video_start')">🎥 Start</button>
-        <button class="btn btn-stop" onclick="send('video_stop')">⏹ Stop</button>
+        <button type="button" class="btn btn-video" onclick="send('video_start')">🎥 Start</button>
+        <button type="button" class="btn btn-stop" onclick="send('video_stop')">⏹ Stop</button>
       </div>
     </div>
 
     <div class="panel">
       <h3>🎤 Audio Recording</h3>
       <div class="btn-row">
-        <button class="btn btn-audio" onclick="send('audio_start')">🎤 Start</button>
-        <button class="btn btn-stop" onclick="send('audio_stop')">⏹ Stop</button>
+        <button type="button" class="btn btn-audio" onclick="send('audio_start')">🎤 Start</button>
+        <button type="button" class="btn btn-stop" onclick="send('audio_stop')">⏹ Stop</button>
       </div>
     </div>
 
     <div class="panel">
       <h3>📇 Contacts</h3>
-      <div class="btn-row"><button class="btn btn-contacts" onclick="send('contacts')">📇 Load Contacts</button></div>
+      <div class="btn-row"><button type="button" class="btn btn-contacts" onclick="send('contacts')">📇 Load Contacts</button></div>
       <div id="contactsList" class="result-list"></div>
     </div>
 
     <div class="panel">
       <h3>📞 Call History</h3>
-      <div class="btn-row"><button class="btn btn-calls" onclick="send('call_history')">📞 Load Calls</button></div>
+      <div class="btn-row"><button type="button" class="btn btn-calls" onclick="send('call_history')">📞 Load Calls</button></div>
       <div id="callsList" class="result-list"></div>
     </div>
 
     <div class="panel">
       <h3>💬 SMS</h3>
-      <div class="btn-row"><button class="btn btn-sms" onclick="send('sms')">💬 Load SMS</button></div>
+      <div class="btn-row"><button type="button" class="btn btn-sms" onclick="send('sms')">💬 Load SMS</button></div>
       <div id="smsList" class="result-list"></div>
     </div>
 
     <div class="panel">
       <h3>📁 All Phone Files</h3>
       <div class="btn-row">
-        <button class="btn btn-files" onclick="send('file_list')">📁 Load All Files</button>
-        <button class="btn btn-sync" onclick="send('sync_files')">🔄 Sync Saved</button>
+        <button type="button" class="btn btn-files" onclick="send('file_list')">📁 Load All Files</button>
+        <button type="button" class="btn btn-sync" onclick="send('sync_files')">🔄 Sync Saved</button>
       </div>
       <div id="filesList" class="result-list"></div>
     </div>
 
     <div class="panel">
       <h3>🖼️ Gallery</h3>
-      <div class="btn-row"><button class="btn btn-gallery" onclick="send('gallery')">🖼️ Load Gallery</button></div>
+      <div class="btn-row"><button type="button" class="btn btn-gallery" onclick="send('gallery')">🖼️ Load Gallery</button></div>
       <div id="galleryList" class="gallery-grid"></div>
     </div>
 
     <div class="panel">
       <h3>🔋 Battery</h3>
-      <div class="btn-row"><button class="btn btn-battery" onclick="send('battery')">🔋 Check Battery</button></div>
+      <div class="btn-row"><button type="button" class="btn btn-battery" onclick="send('battery')">🔋 Check Battery</button></div>
       <div id="batteryInfo" style="margin-top:10px;text-align:center;font-size:18px;font-weight:600;"></div>
     </div>
   </div>
@@ -179,14 +177,14 @@
   <div class="files-panel">
     <div class="files-header">
       <h3>📁 Saved Files (Server)</h3>
-      <button class="refresh-btn" onclick="loadFiles(true)">Refresh</button>
+      <button type="button" class="refresh-btn" onclick="loadFiles(true)">Refresh</button>
     </div>
     <div id="fileList"></div>
   </div>
 </div>
 
 <div class="modal-viewer" id="modalViewer">
-  <button class="close-btn" onclick="closeModal()">×</button>
+  <button type="button" class="close-btn" onclick="closeModal()">×</button>
   <div id="modalContent"></div>
   <div class="modal-info" id="modalInfo"></div>
   <div class="modal-actions" id="modalActions"></div>
@@ -195,6 +193,7 @@
 <script>
 let ws, photoCam = 'front', videoCam = 'back', currentPhone = null, phones = [], galleryFiles = [], phoneFiles = [], autoSyncDone = false;
 let renderedFiles = new Set();
+let savedFilesList = [];
 
 function connect() {
   ws = new WebSocket('wss://' + location.host + '?role=pc&room=all');
@@ -213,7 +212,10 @@ function connect() {
     } catch (e) {}
   };
   ws.onerror = () => updateStatus('❌ Server error', 'status-error');
-  ws.onclose = () => { updateStatus('❌ Disconnected', 'status-error'); setTimeout(connect, 3000); };
+  ws.onclose = () => {
+    updateStatus('❌ Disconnected — reconnecting...', 'status-error');
+    setTimeout(connect, 2500);
+  };
 }
 
 function updateCameraStatus(data) {
@@ -239,37 +241,35 @@ function updateCameraStatus(data) {
 
 function updatePhoneList() {
   const list = document.getElementById('phoneList');
-  if (phones.length === 0) {
-    list.innerHTML = '<p class="empty-msg">কোনো ফোন অনলাইনে নেই</p>';
-    document.getElementById('controls').style.display = 'none';
-    updateStatus('❌ No phones online', 'status-error');
-    currentPhone = null;
+  if (!phones || phones.length === 0) {
+    list.innerHTML = '<p class="empty-msg">ফোন খোঁজা হচ্ছে... (অপেক্ষা করুন)</p>';
+    // পেজ ছোট করে দেবে না — controls দৃশ্যমান থাকবে
+    updateStatus('⏳ Waiting for phone...', 'status-error');
     return;
   }
   let html = '';
   for (const p of phones) {
     const active = currentPhone === p.room ? 'phone-btn-active' : '';
-    html += '<button class="phone-btn ' + active + '" onclick="selectPhone(\'' + p.room + '\')">📱 ' + p.room + '</button>';
+    html += '<button type="button" class="phone-btn ' + active + '" onclick="selectPhone(\'' + p.room + '\')">📱 ' + p.room + '</button>';
   }
   list.innerHTML = html;
   if (!currentPhone) selectPhone(phones[0].room);
   else if (!phones.find(p => p.room === currentPhone)) {
-    currentPhone = null;
-    document.getElementById('controls').style.display = 'none';
-    updateStatus('❌ Phone offline', 'status-error');
+    currentPhone = phones[0].room;
+    selectPhone(currentPhone);
   }
 }
 
 function selectPhone(room) {
+  if (currentPhone === room) return;
   currentPhone = room;
   updatePhoneList();
   updateStatus('✅ Connected to ' + room, 'status-connected');
-  document.getElementById('controls').style.display = 'block';
   updateButtons();
-  setTimeout(() => send('camera_status'), 400);
+  setTimeout(() => send('camera_status'), 300);
   if (!autoSyncDone) {
     autoSyncDone = true;
-    setTimeout(() => send('sync_files'), 800);
+    setTimeout(() => send('sync_files'), 600);
   }
 }
 
@@ -339,7 +339,7 @@ function showFiles(files) {
     '<div class="result-item"><div class="result-header">' + getFileEmoji(f.name) + ' ' + escapeHtml(f.name) + '</div>' +
     '<div class="result-meta">📁 ' + (f.size / 1024).toFixed(1) + ' KB</div>' +
     '<div class="result-body" style="font-size:11px;color:#94a3b8;">' + escapeHtml(f.path || '') + '</div>' +
-    '<button class="view-upload-btn" onclick="viewPhoneFile(' + i + ')">👁️ View / Upload</button></div>'
+    '<button type="button" class="view-upload-btn" onclick="viewPhoneFile(' + i + ')">👁️ View / Upload</button></div>'
   ).join('');
 }
 
@@ -397,8 +397,6 @@ function closeModal() {
   document.getElementById('modalContent').innerHTML = '';
 }
 
-let savedFilesList = [];
-
 function createFilePreviewElement(f, idx) {
   const isImg = /\.(jpg|jpeg|png|gif|webp)$/i.test(f.name);
   const isVid = /\.(mp4|webm|mkv)$/i.test(f.name);
@@ -413,7 +411,7 @@ function createFilePreviewElement(f, idx) {
   div.innerHTML = mediaHtml +
     '<div class="file-item"><div style="display:flex;gap:8px;align-items:center;"><span>' + getFileEmoji(f.name) + '</span><span>' + escapeHtml(f.name) + ' (' + (f.size/1024).toFixed(1) + ' KB)</span></div>' +
     '<div style="display:flex;gap:6px;">' +
-      '<button class="view-btn" onclick="openModalByIndex(' + idx + ')">👁️ View</button>' +
+      '<button type="button" class="view-btn" onclick="openModalByIndex(' + idx + ')">👁️ View</button>' +
       '<a class="download-btn" href="/download/' + encodeURIComponent(f.name) + '">⬇️ Download</a>' +
     '</div></div>';
   return div;
@@ -426,36 +424,43 @@ function openModalByIndex(idx) {
   openModalPreview(f.name, isVid);
 }
 
+// মূল ফিক্স: কখনোই ফাইল লিস্ট খালি করে পেজ ছোট করা হবে না
 function loadFiles(manual = false) {
   fetch('/files?t=' + Date.now(), { cache: 'no-store' })
-    .then(r => r.json())
+    .then(r => {
+      if (!r.ok) throw new Error('fetch failed');
+      return r.json();
+    })
     .then(files => {
-      savedFilesList = files || [];
+      if (!Array.isArray(files)) return;
+      savedFilesList = files;
       const list = document.getElementById('fileList');
-      if (!files || files.length === 0) {
-        renderedFiles.clear();
-        if (manual || list.children.length === 0) list.innerHTML = '<p class="empty-msg">No files yet</p>';
-        return;
-      }
       const empty = list.querySelector('.empty-msg');
-      if (empty) empty.remove();
+      if (empty && files.length > 0) empty.remove();
 
+      // নতুন ফাইল শুধু উপরে যোগ হবে
       const newFiles = files.filter(f => !renderedFiles.has(f.name));
-      if (newFiles.length > 0) {
-        for (let i = newFiles.length - 1; i >= 0; i--) {
-          const f = newFiles[i];
-          renderedFiles.add(f.name);
-          const idx = files.findIndex(x => x.name === f.name);
-          const el = createFilePreviewElement(f, idx);
-          list.insertBefore(el, list.firstChild);
-        }
+      for (let i = newFiles.length - 1; i >= 0; i--) {
+        const f = newFiles[i];
+        renderedFiles.add(f.name);
+        const idx = files.findIndex(x => x.name === f.name);
+        const el = createFilePreviewElement(f, idx);
+        list.insertBefore(el, list.firstChild);
       }
-    }).catch(() => {});
+
+      // শুধু ম্যানুয়ালি রিফ্রেশ করলে এবং সত্যিই খালি হলে তবেই মেসেজ দেখাবে
+      if (manual && files.length === 0) {
+        renderedFiles.clear();
+        list.innerHTML = '<p class="empty-msg">No files yet</p>';
+      }
+    }).catch(() => {
+      // নেটওয়ার্ক এরর হলে পুরনো লিস্ট রেখেই দিবে, পেজ ছোট করবে না
+    });
 }
 
 connect();
 loadFiles(true);
-setInterval(() => loadFiles(false), 3500);
+setInterval(() => loadFiles(false), 4000);
 </script>
 </body>
 </html>
